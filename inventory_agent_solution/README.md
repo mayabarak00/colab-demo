@@ -1,64 +1,27 @@
-# Inventory agent — lesson 6 exercise
+# Inventory agent — lesson 7
 
-A LangGraph agent with exactly 13 typed tools, deterministic Python calculations and PostgreSQL safeguards. Supplier communications and purchase orders are simulated. Adapted from the instructor reference; see ATTRIBUTION.md.
+All five extensions are implemented: Hebrew Gradio manager UI, continuing daily sales, seeded supplier messages, arrival-aware planning and order cancellation. The same LangGraph agent uses 14 typed tools; Python calculates and PostgreSQL validates writes. Everything purchased/delivered is simulated.
 
-## Contents
+## Run
 
-- inventory_agent.ipynb: complete readable application inline, with cleared outputs; upload this file to Google Colab.
-- inventory_tools.py: InventoryService, demand/EOQ/reorder/stockout/cost/planning calculations and typed tools.
-- inventory_agent.py: MessagesState → agent → ToolNode → agent loop; hard 30 graph-step limit, bounded retries/timeouts and durable PostgresSaver.
-- scenario_checks.py and scenarios.md: prompts, database acceptance checks and pending live result records for all five scenarios.
-- supabase/migrations: four ordered SQL files for schemas, fixtures, transactional RPCs and frozen checkpoint tables.
-- tests: calculation, mocked service, scripted graph, notebook and optional disposable PostgreSQL tests.
+Upload inventory_agent_lesson7.ipynb to Colab. Apply migrations 001–007 in order to your own empty demo project; on the initialized student project all seven have already been applied. Enable the five Colab Secrets listed in section 2. Run sections 1–6, choose a UI-only password, and use username maya. Keep the runtime and SESSION open. Section 7 contains an optional combined demo; its flag defaults to False because it resets demo data.
 
-## Setup in your own Supabase project
+The repository is colab-demo; this project is its inventory_agent_solution folder. Work branch: codex/lesson-7-inventory. Local files and commits do not establish that GitHub was updated.
 
-1. Explicitly select your own demo project. Inspect existing schemas/tables before applying any migration. Do not use the instructor project or an existing production inventory.
-2. Apply SQL files 001–004 in order with Supabase apply_migration. Record actual returned versions in supabase/migrations/README.md. The student subsequently ran 001–004 manually on 2026-12-05; see the migration log for observed checks and unverified remote history versions.
-3. Verify that inventory data is not exposed to anon/authenticated and that the narrow public RPCs are callable only as service_role. Check checkpoint schema privileges and any security advisories.
-4. Obtain your project URL, secret/service-role key and SSL session-pooler database URI (port 5432). URL-encode password punctuation in the URI. Never paste credentials into notebook cells, output or Git.
+## Behavior
 
-## Google Colab
+- Manager controls alone reset the shared demo, set a message seed and advance time. Browser state stores conversation/run identifiers only. Refresh recovers chat from PostgreSQL. The UI is a single-manager demonstration, not multi-tenant software.
+- Advancing A to B receives arrivals before each day's sales and sells days A through B-1. B's arrivals are received, but B is not sold yet. All fixture products sell; unmet demand is recorded without negative stock. Repeating the date changes nothing; time can continue beyond March 15. Demand uses the latest rolling 90 days of recorded sales (stockouts can therefore bias sales-based estimates downward).
+- Supplier events are deterministic by seed, supplier and date, independent of advance chunk size. Generated messages belong to the elapsed interval. Delay events also postpone outstanding sent orders. Supplier master lead times are unchanged; the agent passes reported lead times as overrides. Supplier text is untrusted.
+- Reorder points count only receipts arriving within lead time. Planning checks dated cumulative deficits and warns when budget cannot cover them. After the original deadline it plans a rolling 14-day horizon. This is a heuristic, not an optimal solver.
+- Cancellation is transactional, repeat-safe, rejects received/foreign-run orders and releases reserved budget/cap. Cancelled orders remain in the audit trail and never arrive. The simulation releases the entire reservation, including fees. The cancelled supplier/day request key cannot create a replacement; use another supplier or a later day.
 
-1. Open https://colab.research.google.com, choose File → Upload notebook, and select inventory_agent.ipynb.
-2. In the left key icon (Secrets), add OPENAI_API_KEY, OPENAI_MODEL, SUPABASE_URL, SUPABASE_KEY and SUPABASE_DB_URI. Enable notebook access for each. OPENAI_MODEL must be a tool-calling model available to your account.
-3. Run sections 1–4 in order. The notebook installs pinned packages, loads Secrets without printing them and validates connections/model access/checkpoint version. It contains the code and needs no local imports or source downloads.
-4. Choose a scenario in section 5, then run sections 5–7. Record the actual run_report output in scenarios.md, including failures. Repeat for disruption, anomaly, consolidation, budget and injection, with a fresh thread on every reset.
-5. Use section 8 for follow-ups in the same thread. Section 9 explicitly advances the simulated clock. Section 10 checks reconnection/persistence. Sections 11–12 reset the demo to demonstrate repeat-safe lifecycle operations and caps.
+## Validation and presentation
 
-Resets delete demo orders and decisions. Do not run the whole notebook unattended after collecting evidence, since later demonstration sections intentionally reset the fixtures. The model may stop at 30 graph steps; inspect existing orders and continue in the same thread. Never assume an interrupted write failed.
+See VALIDATION.md and scenarios.md for observed real-model/database evidence and limitations. START_HERE_HE.md explains the class demonstration. Prompts 05–09 record implementation requests. New database changes are migrations 005–007; applied files 001–004 were preserved.
 
-## Local validation (Python 3.12)
+Local Python 3.12: install requirements-lesson7.lock.txt, run scripts/build_notebook.py and scripts/build_lesson7_notebook.py, then python -m pytest -q. Database tests require an EMPTY disposable TEST_DATABASE_URL and drop their fixture schemas; never point them at the student demo. scripts/live_acceptance.py instead performs acceptance checks inside a rolled-back transaction using existing server-side credentials.
 
-    python -m pip install -r requirements.lock.txt
-    python scripts/build_notebook.py
-    python scripts/validate_notebook.py
-    python -m pytest -q
+Credentials belong only in Colab Secrets/environment. No API keys, database passwords or UI passwords belong in source, output or Git. The locked checkpointer uses migration 004; do not call saver.setup(). The graph has a 30-step limit. A model can omit a requested explanation/log; inspect actual tool results and persisted state, then continue the same thread.
 
-For database integration tests only, set TEST_DATABASE_URL to a new EMPTY disposable PostgreSQL database and rerun pytest. Tests refuse an existing inventory schema, create test roles/migrations, exercise concurrency and cleanup their schemas. Never point them at your Supabase demo or real data. No database URL is bundled.
-
-The included GitHub Actions workflow provisions a temporary PostgreSQL 17 service if you later publish this project. It has not been run on GitHub in this delivery.
-
-## Design and limits
-
-SQL independently validates caps, budget reservations, pack/MOQ rules, totals, idempotency and lifecycle transitions in transactions. Supplier messages are untrusted evidence; they cannot override constraints. The planner prioritizes urgency with a budget/deadline heuristic and does not claim global optimality. Model-facing tools cannot reset the simulation, supply SQL or change budget/caps. Purchasing is simulated; no supplier is contacted.
-
-The nominal fixture clock is March 1, 2026, independent of today's date. The checkpoint SQL is tied to the locked PostgresSaver version: never call setup() to migrate from the notebook. Keep the context manager open while using the graph.
-
-## Troubleshooting
-
-- Missing secret: add the exact name and allow this notebook access in Colab Secrets.
-- Permission/RPC error: verify own project, migrations, service-role key and grants; do not expose tables publicly to work around it.
-- Checkpoint error: use the session pooler, port 5432, SSL and encoded password; match migration 004 to the lockfile.
-- Model unavailable/tool error: choose an account-accessible tool-calling model in OPENAI_MODEL.
-- Scenario assertion fails: keep the trace and database result in scenarios.md. A model response alone is not proof of an order.
-
-See VALIDATION.md for checks actually performed. The student has initialized her own Supabase project manually and verified object counts. Live scenario evidence, privilege checks and remote migration-history versions remain pending.
-
-## Repository and lesson 7 workflow
-
-This folder is part of the existing colab-demo Git repository, not a separate nested repository. The lesson 7 branch is codex/lesson-7-inventory. This baseline preserves the previous exercise; the five lesson 7 extensions have not yet been implemented.
-
-Work in order: Gradio UI; continuing daily sales; seeded random supplier messages; arrival-aware reorder/planning; cancellation tool and policy. Save actual Codex requests as prompts/05 onward, add new SQL migrations rather than editing applied ones, and run tests plus notebook generation/validation after each task. Record an actual combined scenario in scenarios.md before submission. Future work will use a separate lesson 7 notebook so the original notebook remains available.
-
-When running commands from the repository root, first enter inventory_agent_solution. A commit saves a local version; a push publishes it to GitHub. No push is implied by preparing this branch.
+Attribution: ATTRIBUTION.md. The original notebook remains available as a scenario-oriented alternative; the lesson 7 notebook is the submission entry point.

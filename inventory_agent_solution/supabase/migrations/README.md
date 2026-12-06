@@ -14,3 +14,5 @@ The internal checkpoint version 9 is a PostgresSaver schema version, NOT a Supab
 All further database changes must be NEW migration files. For a new empty project, inspect existing tables and explicitly select your own project before applying 001–004 in order. Never use the instructor project. Use placeholders in shared configuration, never account credentials.
 
 004 freezes PostgresSaver migrations for langgraph-checkpoint-postgres 3.2.1. Do not call saver.setup() from Colab. Tests use an empty disposable database via TEST_DATABASE_URL and must never target a real inventory project.
+
+On 2026-12-06 migrations 005 (daily sales), 006 (seeded supplier messages) and 007 (cancellation) were applied in order through the existing student Colab database connection. Feature probes and the rolled-back live acceptance checks succeeded. These direct transactions did not register Supabase CLI migration-history versions. The original four migration files were preserved.

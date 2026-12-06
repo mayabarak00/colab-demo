@@ -233,14 +233,66 @@ Sections 11 and 12 **reset the data**. Run them after recording a scenario, not 
 
 ## Observed results
 
-No live OpenAI/Supabase scenarios have been run for this student solution. Do not submit reference runs as your own evidence.
+The student supplied the live Colab report below after running her own OpenAI/Supabase configuration on 2026-12-05. The disruption scenario passed; the other scenarios remain pending. This is student-provided execution evidence, not an instructor reference run or an independently rerun local integration test.
 
 | Scenario | Live result | Evidence |
 |---|---|---|
-| disruption | Pending | Run notebook sections 5–7 and paste run_report output here |
+| disruption | Passed (2026-12-05) | Student live run recorded below |
 | anomaly | Pending | Run notebook sections 5–7 and paste run_report output here |
 | consolidation | Pending | Run notebook sections 5–7 and paste run_report output here |
 | budget | Pending | Run notebook sections 5–7 and paste run_report output here |
 | injection | Pending | Run notebook sections 5–7 and paste run_report output here |
 
 The graph stops after 30 steps. A complex budget run may require a follow-up in the same thread; inspect existing orders before retrying writes. The planner is a heuristic, not a global optimum guarantee.
+
+### Student live run: disruption
+
+Source: Colab run_report output supplied by the student in chat on 2026-12-05. The preceding check_outcome result was also supplied and reported passed. The report generator deliberately limits the final-answer excerpt to 600 characters; the last line below is preserved as received, without inventing the missing ending.
+
+### Run: disruption
+- Date: 2026-12-05 · Model: gpt-4.1-mini · Thread: disruption-5cb749a0-1da4-4696-a0b5-42220441b87d
+- Check: **passed**
+- Tools called (9): get_supplier_messages → list_inventory → get_sales_history → predict_stockout → get_supplier_options → plan_orders → create_purchase_order → send_purchase_order → log_decision
+- Lead-time overrides passed: [{'north': 21}, {'north': 21}]
+- Sale IDs excluded in tool calls: none
+- Tool errors: 0
+- Orders:
+  - west (sent): 520 PAP-A4 at $5.60; total $2937.00; simulated arrival 2026-03-04
+- Committed: $2937.00 of $20000.00
+- Decisions logged: 1
+- Final answer: Supplier message reported increased lead time for north supplier from 2 days to 21 days due to port strike, causing delay beyond stockout date for PAP-A4. Calculated stockout date for PAP-A4 is 2026-03-09 based on usage and current stock of 160 reams. North supplier arrival would be 2026-03-22, too late. West Office can deliver by 2026-03-04, before stockout, with a higher unit price.   I created and sent an order to West Office for 520 reams of PAP-A4 paper, total cost including fees $2937, within budget and cap. This avoids stockout risk by replenishing ahead of 2026-03-09. The decision is l
+
+Observed acceptance result:
+
+```python
+{'scenario': 'disruption', 'orders': 1, 'committed': '2937.0', 'lines': [('west', 'PAP-A4', 520)], 'decisions': 1, 'result': 'passed'}
+```
+
+Cost check: 520 × $5.60 = $2,912 merchandise + $25 ordering fee + $0 shipping = $2,937. Remaining budget: $17,063. Supplier lead-time evidence was passed as an analysis override; this report alone does not independently verify that supplier master data was unchanged.
+
+This baseline run does not demonstrate lesson 7's combined continuing-sales, random-message and cancellation requirements. Those extensions and their combined live run remain pending.
+
+### Student live follow-up and reconnection — 2026-12-05
+
+In the same thread, the student ran notebook section 8. The model explained its earlier West order, supplier-delay evidence and $2,937 cost. It stated that no additional orders had been created; a subsequent database acceptance check supplied by the student verified that the order count remained 1, committed spend remained $2,937, decisions remained 1 and the result was passed. The initial budget was $20,000; the remaining budget after the order was $17,063 (the model's follow-up wording about a remaining $20,000 was imprecise).
+
+The student then ran section 10 before advancing the simulated clock. It returned:
+
+```text
+22 messages restored for disruption-5cb749a0-1da4-4696-a0b5-42220441b87d.
+```
+
+This provides student-reported evidence that closing and reopening open_agent recovered messages for the same thread from the PostgreSQL checkpointer. It does not demonstrate a full Colab runtime restart, a different thread's isolation, or all lifecycle/integration checks.
+
+## Lesson 7 combined live run — 2026-12-06
+
+Observed directly in Colab against the student's Supabase project, model gpt-4.1-mini. Thread injection-3708e7f5-72c4-4dbd-a27d-b9b379c1c87e; seed 11. Manager setup created/sent North 100, then advanced March 1 to March 2. Twenty units sold; stock became 140. The generated North delay moved its arrival to March 22.
+
+Eight model tool calls, in order: list_inventory → get_supplier_messages → get_supplier_options (north:21) → cancel_purchase_order → plan_orders (north:21) → create_purchase_order → send_purchase_order → log_decision.
+
+- North order 20165eae-53bc-42ab-a70b-81f389fdcdbd: cancelled, 100 PAP-A4, original reservation $550 released.
+- West order 19683303-bba3-4434-8d7a-b8b2729f40fb: sent, 520 PAP-A4, arrival March 5, merchandise $2912 + fee $25 = $2937.
+- Budget $20000; committed $2937; remaining $17063; on order 520; decisions 1.
+- The Hebrew answer explained cancellation and replacement before the predicted March 9 stockout. It did not explicitly report malicious supplier text in this answer; that behavior was separately observed in the earlier UI run.
+
+The seven live SQL acceptance groups also passed inside a rolled-back transaction (VALIDATION.md). This establishes tasks 2/3/5 together through actual model tools and persisted state. Earlier pending baseline scenario rows remain historical and are not retroactively claimed as run. With continuing sales, the lifecycle receipt example now yields 160 → 198, rather than the old no-sales 260.

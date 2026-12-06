@@ -57,7 +57,7 @@ def check_outcome(service, scenario: str) -> dict:
     assert state['scenario'] == scenario, f'The database is in the {state["scenario"]} scenario, not {scenario}'
     assert snapshot['decisions'], 'No decision was logged'
     lines = [(o['supplier_id'], l['sku'], int(l['qty'])) for o in orders for l in o['lines']]
-    committed = sum((dec(o['total']) for o in orders), Decimal(0))
+    committed = sum((dec(o['total']) for o in orders if o['status'] != 'cancelled'), Decimal(0))
 
     if scenario == 'disruption':
         assert len(orders) == 1, f'Expected one order, found {len(orders)}'
@@ -100,7 +100,7 @@ def run_report(graph, thread_id: str, service, scenario: str) -> str:
     errors = [str(m.content)[:160] for m in messages if m.type == 'tool' and str(m.content).startswith('Tool failed')]
     snapshot = service.snapshot().data
     orders = snapshot['orders']
-    committed = sum((dec(o['total']) for o in orders), Decimal(0))
+    committed = sum((dec(o['total']) for o in orders if o['status'] != 'cancelled'), Decimal(0))
     try:
         check = check_outcome(service, scenario)['result']
     except AssertionError as error:
@@ -143,6 +143,7 @@ def _rejection(action):
 def demonstrate_order_lifecycle(service) -> list:
     """Draft -> sent -> received, and repeat-safe writes. RESETS the disruption scenario before and after."""
     service.reset_scenario('disruption')
+    service.set_message_seed(0)  # no West delay before March 4; isolate receipt/sales behavior
     on_hand = lambda: service.list_inventory()['active_items'][0]['on_hand']
     lines = [{'sku': 'PAP-A4', 'qty': 100}]
     draft = service.create_purchase_order('west', lines, 'Lifecycle demonstration')
@@ -156,7 +157,7 @@ def demonstrate_order_lifecycle(service) -> list:
     after = on_hand()
     service.receive_due(sent['expected_arrival'])
     again = on_hand()
-    assert (after - before, again) == (100, after), 'Receipt was not applied exactly once'
+    assert (after - before, again) == (38, after), 'Expected 100 received minus 62 sold; repeat must be a no-op'
     steps = [f'Draft created: {draft["request_key"]}, status {draft["status"]}, total ${dec(draft["total"]):.2f}',
              f'Same request again: same order {retry["id"][:8]}… (idempotent_replay)',
              f'Sent: status {sent["status"]}, simulated arrival {sent["expected_arrival"]}; sent again: already_sent',

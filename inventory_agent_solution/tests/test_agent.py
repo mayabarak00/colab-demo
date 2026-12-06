@@ -44,10 +44,20 @@ def test_model_requests_and_the_tool_runs(make_service):
     assert isinstance(first_call[0], SystemMessage) and first_call[0].content == SYSTEM_PROMPT
 
 
-def test_exactly_thirteen_tools_one_call_at_a_time(make_service):
+def test_agent_can_cancel_only_through_typed_tool(make_service):
+    service=make_service()
+    model=ScriptedModel(call('cancel_purchase_order',{'order_id':'existing-order','reason':'Reported delay'}),
+                        AIMessage(content='Cancellation tool returned.'))
+    graph=create_graph(service,InMemorySaver(),model)
+    state=run_turn(graph,'cancel-thread','Cancel the delayed order.',emit=quiet)
+    assert any(m.type=='tool' and m.name=='cancel_purchase_order' for m in state['messages'])
+    assert ('inventory_cancel_order',{'p_order':'existing-order','p_reason':'Reported delay'}) in service.client.calls
+
+
+def test_exactly_fourteen_tools_one_call_at_a_time(make_service):
     model = ScriptedModel()
     create_graph(make_service(), InMemorySaver(), model)
-    assert len(model.tool_names) == 13 and 'reset_scenario' not in model.tool_names
+    assert len(model.tool_names) == 14 and 'reset_scenario' not in model.tool_names
     assert model.bind_kwargs == {'parallel_tool_calls': False}
 
 

@@ -217,3 +217,18 @@ def test_override_validation(snap):
         plan_orders(snap(), {'north': 0})
     with pytest.raises(ValueError, match='Unknown supplier'):
         plan_orders(snap(), {'nobody': 3})
+
+
+@pytest.mark.parametrize('arrival', ['2026-03-12', '2026-03-20'])
+def test_late_receipt_does_not_hide_deadline_shortfall(snap, arrival):
+    s = snap(orders=[sent_order('north',[('PAP-A4',200)],arrival,total='19700')])
+    result = plan_orders(s, {'north':21})
+    assert result['total'] <= 300
+    assert any('covers less than the deadline need' in w for w in result['warnings'])
+
+
+def test_no_receipts_disruption_plan_unchanged(snap):
+    result = plan_orders(snap(), {'north':21})
+    assert result['orders'][0]['supplier_id'] == 'west'
+    assert result['orders'][0]['lines'][0]['qty'] == 520
+    assert result['total'] == Decimal('2937')

@@ -105,11 +105,11 @@ select pg_temp.check((public.inventory_send_order((select id from inventory.purc
 select pg_temp.check((select (p ->> 'on_order')::int = 100 from jsonb_array_elements(public.inventory_snapshot() -> 'products') p
                       where p ->> 'sku' = 'PAP-A4'), 'sent lines are on order');
 select public.inventory_receive_due(date '2026-03-03');
-select pg_temp.check((select on_hand from inventory.stock where sku = 'PAP-A4') = 160, 'nothing received before arrival');
+select pg_temp.check((select on_hand from inventory.stock where sku = 'PAP-A4') = 118, '42 sold before arrival');
 select public.inventory_receive_due(date '2026-03-04');
-select pg_temp.check((select on_hand from inventory.stock where sku = 'PAP-A4') = 260, 'received on arrival');
+select pg_temp.check((select on_hand from inventory.stock where sku = 'PAP-A4') = 198, 'received on arrival after sales');
 select public.inventory_receive_due(date '2026-03-04');
-select pg_temp.check((select on_hand from inventory.stock where sku = 'PAP-A4') = 260, 'repeated receipt adds nothing');
+select pg_temp.check((select on_hand from inventory.stock where sku = 'PAP-A4') = 198, 'repeated receipt adds nothing');
 select pg_temp.expect_error($q$ select public.inventory_receive_due(date '2026-03-01') $q$, 'cannot move backward');
 
 -- 8. Decision log
@@ -145,8 +145,8 @@ select pg_temp.check(has_function_privilege('service_role', p.oid, 'EXECUTE'), '
  where n.nspname = 'public' and p.proname like 'inventory\_%';
 select pg_temp.check((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                       where n.nspname = 'public' and p.proname like 'inventory\_%' and not p.prosecdef
-                        and array_to_string(p.proconfig, ',') like '%search_path=%') = 6,
-                     'six security-invoker RPCs with a pinned search_path');
+                        and array_to_string(p.proconfig, ',') like '%search_path=%') = 8,
+                     'eight security-invoker RPCs with a pinned search_path');
 
 -- The RPCs work end to end as service_role (security invoker uses its table grants).
 -- Plain DO blocks here, because the pg_temp helpers belong to the owner role.

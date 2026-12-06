@@ -126,7 +126,7 @@ graph = SESSION.enter_context(open_agent(service, model=model))
 print("Database, model and checkpoint schema are ready.")'''),
     md('''### The graph
 The agent node calls the model. If the model asks for a tool, `tools_condition` routes to the tools node
-(the dashed edges are that decision); the tools node runs the 13 tools and returns to the agent. When the model
+(the dashed edges are that decision); the tools node runs the 14 tools and returns to the agent. When the model
 answers without a tool call, the turn ends. The image is drawn by the mermaid.ink web service, which receives
 only the graph's structure; without internet access the cell prints the Mermaid text instead.'''),
     code('''from IPython.display import Image, display

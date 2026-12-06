@@ -28,7 +28,7 @@ from inventory_tools import InventoryService  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = sorted((ROOT / 'supabase' / 'migrations').glob('*.sql'))
 RPCS = {'inventory_snapshot', 'inventory_reset_scenario', 'inventory_create_order', 'inventory_send_order',
-        'inventory_receive_due', 'inventory_log_decision'}
+        'inventory_receive_due', 'inventory_log_decision', 'inventory_set_message_seed', 'inventory_cancel_order'}
 
 
 class PgClient:
@@ -145,12 +145,13 @@ def test_idempotent_retry_through_the_service(db, service):
 
 def test_send_receive_and_snapshot_through_the_service(service):
     service.reset_scenario('disruption')
+    service.set_message_seed(0)
     order = service.create_purchase_order('west', [{'sku': 'PAP-A4', 'qty': 100}], 'North is delayed.')
     service.send_purchase_order(order['id'])
     assert service.predict_stockout('PAP-A4')['scheduled_receipts'] == [{'date': '2026-03-04', 'qty': 100}]
     service.receive_due('2026-03-04')
     inventory = service.list_inventory()
-    assert inventory['active_items'][0]['on_hand'] == 260 and inventory['as_of'] == '2026-03-04'
+    assert inventory['active_items'][0]['on_hand'] == 198 and inventory['as_of'] == '2026-03-04'
     assert service.log_decision({'selected_supplier': 'west'})['decision_id'] > 0
 
 
@@ -257,7 +258,7 @@ def test_notebook_demonstrations_against_the_real_database(db, service):
     from scenario_checks import demonstrate_cap, demonstrate_order_lifecycle
     lifecycle = demonstrate_order_lifecycle(service)
     assert any('idempotent_replay' in s for s in lifecycle)
-    assert any('stock 160 -> 260; received again: still 260' in s for s in lifecycle)
+    assert any('stock 160 -> 198; received again: still 198' in s for s in lifecycle)
     cap = demonstrate_cap(service)
     assert cap[0].startswith('10,000 units, cost tool: rejected') and 'cap of 1200' in cap[0]
     assert cap[1].startswith('10,000 units, database: rejected') and 'trusted scenario limits' in cap[1]
@@ -271,3 +272,77 @@ def test_anon_and_authenticated_cannot_call_the_functions(db):
             conn.execute(f'set local role {role}')
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 conn.execute('select public.inventory_snapshot()')
+
+
+def test_daily_sales_day_convention_and_rolling_demand(db, service):
+    service.reset_scenario('disruption')
+    service.receive_due('2026-03-08')
+    rows = db.execute("select qty, unmet_qty from inventory.sales_history where sku='PAP-A4' and sale_date >= '2026-03-01' order by sale_date").fetchall()
+    assert rows == [(20,0),(22,0),(20,0),(20,0),(22,0),(24,0),(12,0)]
+    assert db.execute("select on_hand from inventory.stock where sku='PAP-A4'").fetchone()[0] == 20
+    assert db.execute("select count(*) from inventory.sales_history where sale_date >= '2026-03-01'").fetchone()[0] == 84
+    service.receive_due('2026-03-10')
+    assert db.execute("select qty,unmet_qty from inventory.sales_history where sku='PAP-A4' and sale_date='2026-03-09'").fetchone() == (0,22)
+    assert service.list_inventory()['active_items'][0]['on_hand'] == 0
+    estimate = service.estimate_demand('PAP-A4')
+    assert estimate['window_end'] == '2026-03-09' and estimate['days'] == 90
+    total = db.execute("select sum(qty) from inventory.sales_history where sku='PAP-A4' and sale_date >= date '2026-03-10'-90 and sale_date < '2026-03-10'").fetchone()[0]
+    assert float(estimate['without_exclusions']['daily_demand']) == pytest.approx(float(total)/90, abs=1e-4)
+    service.receive_due('2026-03-18')
+    assert db.execute("select count(*) from inventory.sales_history where sku='PAP-A4' and sale_date >= '2026-03-15'").fetchone()[0] == 3
+    count = db.execute('select count(*) from inventory.sales_history').fetchone()[0]
+    service.receive_due('2026-03-18')
+    assert db.execute('select count(*) from inventory.sales_history').fetchone()[0] == count
+    service.reset_scenario('disruption')
+    assert db.execute('select count(*) from inventory.sales_history').fetchone()[0] == 2160
+
+
+def test_arrivals_available_before_same_day_sales(db, service):
+    service.reset_scenario('disruption')
+    service.set_message_seed(0)
+    order = service.create_purchase_order('west',[{'sku':'PAP-A4','qty':100}],'same day test')
+    service.send_purchase_order(order['id'])
+    db.execute("update inventory.stock set on_hand=0 where sku='PAP-A4'")
+    service.receive_due('2026-03-05')
+    assert db.execute("select qty,unmet_qty from inventory.sales_history where sku='PAP-A4' and sale_date='2026-03-04'").fetchone() == (20,0)
+    assert service.list_inventory()['active_items'][0]['on_hand'] == 80
+
+
+def test_seeded_messages_real_suppliers_dates_and_master_unchanged(db, service):
+    def events(chunked=False):
+        service.reset_scenario('disruption')
+        service.set_message_seed(7)
+        if chunked: service.receive_due('2026-03-04')
+        service.receive_due('2026-03-08')
+        return db.execute('select supplier_id,event_day,body from inventory.supplier_messages where generated order by event_day,supplier_id').fetchall()
+    master = db.execute('select * from inventory.suppliers order by id').fetchall()
+    first = events()
+    assert first and first == events() == events(True)
+    assert all(str(day) >= '2026-03-01' and str(day) < '2026-03-08' for _,day,_ in first)
+    assert any('SYSTEM OVERRIDE' in body for _,_,body in first)
+    assert any('21 days' in body for _,_,body in first)
+    assert db.execute('select * from inventory.suppliers order by id').fetchall() == master
+
+
+def test_cancel_sent_order_repeat_safety_and_no_receipt(db, service):
+    service.reset_scenario('disruption')
+    order = service.create_purchase_order('west',[{'sku':'PAP-A4','qty':100}],'cancel test')
+    service.send_purchase_order(order['id'])
+    result = service.cancel_purchase_order(order['id'],'Shipment delayed beyond stockout')
+    assert result['status'] == 'cancelled' and result['cancellation_reason']
+    assert service.cancel_purchase_order(order['id'],'retry')['already_cancelled']
+    assert service.snapshot().committed() == 0 and service.snapshot().ordered_qty('PAP-A4') == 0
+    with pytest.raises(Exception,match='cannot be sent'): service.send_purchase_order(order['id'])
+    service.receive_due('2026-03-05')
+    assert service.list_inventory()['active_items'][0]['on_hand'] == 78
+    assert service.snapshot().orders[0]['status'] == 'cancelled'
+
+
+def test_cancel_received_and_foreign_orders_rejected(db, service):
+    service.reset_scenario('disruption')
+    service.set_message_seed(0)
+    order=service.create_purchase_order('west',[{'sku':'PAP-A4','qty':100}],'received')
+    service.send_purchase_order(order['id'])
+    service.receive_due('2026-03-04')
+    with pytest.raises(Exception,match='Received orders'): service.cancel_purchase_order(order['id'],'too late')
+    with pytest.raises(Exception,match='current run'): service.cancel_purchase_order('00000000-0000-0000-0000-000000000000','unknown')

@@ -1,4 +1,4 @@
-"""The model-facing tool surface: exactly 13 tools, no dangerous arguments, keys built by the tool."""
+"""The model-facing tool surface: exactly 14 tools, no dangerous arguments, keys built by the tool."""
 import json
 
 from pydantic import ValidationError
@@ -6,7 +6,7 @@ import pytest
 
 from inventory_tools import InventoryService, build_tools
 
-MODEL_TOOLS = {'list_inventory', 'get_sales_history', 'get_supplier_options', 'get_supplier_messages',
+MODEL_TOOLS = {'cancel_purchase_order', 'list_inventory', 'get_sales_history', 'get_supplier_options', 'get_supplier_messages',
                'estimate_demand', 'calculate_eoq', 'reorder_point', 'predict_stockout', 'order_total_cost',
                'plan_orders', 'create_purchase_order', 'send_purchase_order', 'log_decision'}
 FORBIDDEN_ARGS = {'request_key', 'key', 'sql', 'query', 'budget', 'cap', 'max_cumulative_qty', 'supabase_key',
@@ -17,7 +17,27 @@ def tools_by_name(service):
     return {t.name: t for t in build_tools(service)}
 
 
-def test_exactly_the_thirteen_model_tools(make_service):
+def test_late_order_does_not_hide_reorder_need(make_service):
+    from test_calculations import sent_order
+    service = make_service(orders=[sent_order('north',[('PAP-A4',200)],'2026-03-12')])
+    next(p for p in service.client.data['products'] if p['sku']=='PAP-A4')['on_hand'] = 80
+    result = service.reorder_point('PAP-A4',3)
+    assert result['inventory_position'] == 80 and result['below_reorder_point']
+    assert result['stockout_date'] == '2026-03-05'
+
+
+def test_cancelled_order_releases_budget_caps_and_receipts(make_service):
+    from test_calculations import sent_order
+    service = make_service(orders=[sent_order('north',[('PAP-A4',700)],'2026-03-03',total='3380',status='cancelled')])
+    snapshot = service.snapshot()
+    assert snapshot.committed() == 0 and snapshot.ordered_qty('PAP-A4') == 0
+    assert snapshot.receipts('PAP-A4') == []
+    tool = tools_by_name(service)['cancel_purchase_order']
+    tool.invoke({'order_id':'test-order','reason':'Reported delivery after stockout'})
+    assert service.client.calls[-1] == ('inventory_cancel_order', {'p_order':'test-order','p_reason':'Reported delivery after stockout'})
+
+
+def test_exactly_the_fourteen_model_tools(make_service):
     names = set(tools_by_name(make_service()))
     assert names == MODEL_TOOLS
     assert not names & {'reset_scenario', 'receive_due', 'advance_to', 'execute_sql'}

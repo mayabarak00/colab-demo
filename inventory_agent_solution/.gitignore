@@ -5,3 +5,5 @@ __pycache__/
 .env.*
 !.env.example
 *.log
+lesson7_upgrade.py
+lesson7_runtime.zip

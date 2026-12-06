@@ -51,7 +51,7 @@ def test_inline_code_runs_without_project_files(monkeypatch):
     assert sources == {f'{m}.py' for m in LOCAL_MODULES}
 
     service = namespace['InventoryService'](FakeClient(snapshot_data('disruption')))
-    assert len(namespace['build_tools'](service)) == 13
+    assert len(namespace['build_tools'](service)) == 14
     assert namespace['eoq'](1000, 10, 2) == 100
 
     class Model:
