@@ -1,0 +1,841 @@
+[
+  {
+    "case": "full_review",
+    "root_id": "525ae11e-eb9d-46aa-911f-803c87e508b5",
+    "total_tokens": 171023,
+    "total_cost": "0.00966622",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "full_review",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v1",
+      "thread_id": "full_review-5048f8a9-b713-482f-aa90-e337ba37071f"
+    },
+    "tool_count": 18,
+    "invalid_site_queries": 2,
+    "first_model_input_contains_original_review": true,
+    "first_model_input_contains_current_followup": false,
+    "slowest_leaf": {
+      "name": "ask_wiki_question",
+      "seconds": 12.948487
+    },
+    "tools": [
+      {
+        "name": "read_wiki_structure",
+        "start": "2026-12-13T13:31:24.442151+00:00",
+        "end": "2026-12-13T13:31:26.428170+00:00",
+        "seconds": 1.986019,
+        "error": null,
+        "inputs": {
+          "repoName": "langchain-ai/langgraph"
+        }
+      },
+      {
+        "name": "ask_wiki_question",
+        "start": "2026-12-13T13:31:24.443161+00:00",
+        "end": "2026-12-13T13:31:37.391648+00:00",
+        "seconds": 12.948487,
+        "error": null,
+        "inputs": {
+          "question": "Describe the principal code components and their responsibilities, focusing on runtime/core graph execution, checkpointing, prebuilt components, and package/repo layout. Keep to evidence present in this repository.",
+          "repoName": "langchain-ai/langgraph"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:24.444007+00:00",
+        "end": "2026-12-13T13:31:27.089958+00:00",
+        "seconds": 2.645951,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/releases latest LangGraph release",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:24.444680+00:00",
+        "end": "2026-12-13T13:31:26.661951+00:00",
+        "seconds": 2.217271,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "langchain-ai/langgraph security advisories GitHub security advisory",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:24.445309+00:00",
+        "end": "2026-12-13T13:31:29.271559+00:00",
+        "seconds": 4.82625,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "langchain-ai/langgraph LICENSE SPDX license",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:24.445916+00:00",
+        "end": "2026-12-13T13:31:28.784851+00:00",
+        "seconds": 4.338935,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "LangGraph release news 2026 langchain official",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:40.464215+00:00",
+        "end": "2026-12-13T13:31:42.339137+00:00",
+        "seconds": 1.874922,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/releases/tag \"langgraph==1.3.3\"",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:40.465203+00:00",
+        "end": "2026-12-13T13:31:43.007071+00:00",
+        "seconds": 2.541868,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/security/advisories langgraph 2025 GHSA checkpoint security 2026",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:40.465874+00:00",
+        "end": "2026-12-13T13:31:40.545869+00:00",
+        "seconds": 0.079995,
+        "error": null,
+        "inputs": {
+          "max_results": 5,
+          "query": "site:github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:40.466435+00:00",
+        "end": "2026-12-13T13:31:40.551306+00:00",
+        "seconds": 0.084871,
+        "error": null,
+        "inputs": {
+          "max_results": 5,
+          "query": "site:github.com/langchain-ai/langgraph/security/advisories/GHSA-9rwj-6rc7-p77c",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:40.466941+00:00",
+        "end": "2026-12-13T13:31:42.185167+00:00",
+        "seconds": 1.718226,
+        "error": null,
+        "inputs": {
+          "max_results": 5,
+          "query": "site:docs.langchain.com/oss/python/releases/langgraph 1.3.3 December 2026",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:31:47.888162+00:00",
+        "end": "2026-12-13T13:31:48.239168+00:00",
+        "seconds": 0.351006,
+        "error": null,
+        "inputs": {
+          "extract_depth": "advanced",
+          "format": "markdown",
+          "query": "Verify package release version and released date; security advisory affected and patched package versions, remediation.",
+          "urls": [
+            "https://pypi.org/project/langgraph/",
+            "https://github.com/langchain-ai/langgraph/releases/tag/1.3.2",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-9rwj-6rc7-p77c",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-g48c-2wqr-h844",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-8prr-f582-jqq3"
+          ]
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:47.888886+00:00",
+        "end": "2026-12-13T13:31:49.808900+00:00",
+        "seconds": 1.920014,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/releases/tag/1.3.3 LangGraph release Dec 12",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:47.889536+00:00",
+        "end": "2026-12-13T13:31:49.630755+00:00",
+        "seconds": 1.741219,
+        "error": null,
+        "inputs": {
+          "max_results": 5,
+          "query": "site:github.com/langchain-ai/langgraph/security/advisories/GHSA-g48c-2wqr-h844 fixed versions langgraph-checkpoint 2026",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:47.890064+00:00",
+        "end": "2026-12-13T13:31:48.903409+00:00",
+        "seconds": 1.013345,
+        "error": null,
+        "inputs": {
+          "query": "LangGraph official 1.3.3 released December 12 2026 PyPI"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:47.890589+00:00",
+        "end": "2026-12-13T13:31:49.186870+00:00",
+        "seconds": 1.296281,
+        "error": null,
+        "inputs": {
+          "query": "LangGraph December 2026 release 1.3.3 official announcement"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:31:47.891099+00:00",
+        "end": "2026-12-13T13:31:48.698417+00:00",
+        "seconds": 0.807318,
+        "error": null,
+        "inputs": {
+          "query": "site:github.com/langchain-ai/langgraph/security/advisories \"2025\" \"Patched versions\" LangGraph"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:31:53.666875+00:00",
+        "end": "2026-12-13T13:31:56.401418+00:00",
+        "seconds": 2.734543,
+        "error": null,
+        "inputs": {
+          "extract_depth": "advanced",
+          "format": "markdown",
+          "query": "Published date, affected package and affected versions, patched versions or whether no patch, mitigation, current status.",
+          "urls": [
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-g48c-2wqr-h844",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-fjqc-hq36-qh5p",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-6hmw-9432-67qq",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-3fx2-cqw9-xr3c",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-8prr-f582-jqq3",
+            "https://github.com/langchain-ai/langgraph/security/advisories"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "follow_up",
+    "root_id": "b43350e7-64ad-4ba7-96fc-0509d1ab6558",
+    "total_tokens": 126065,
+    "total_cost": "0.0030868",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "follow_up",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v1",
+      "thread_id": "full_review-5048f8a9-b713-482f-aa90-e337ba37071f"
+    },
+    "tool_count": 3,
+    "invalid_site_queries": 0,
+    "first_model_input_contains_original_review": true,
+    "first_model_input_contains_current_followup": true,
+    "slowest_leaf": {
+      "name": "ask_wiki_question",
+      "seconds": 8.568709
+    },
+    "tools": [
+      {
+        "name": "ask_wiki_question",
+        "start": "2026-12-13T13:32:11.977208+00:00",
+        "end": "2026-12-13T13:32:20.545917+00:00",
+        "seconds": 8.568709,
+        "error": null,
+        "inputs": {
+          "question": "Which concrete code components in this repository provide persistence/checkpointing? Identify the base checkpointer interface, built-in saver implementations, serialization, and how the graph runtime integrates them. Include source file paths or links when available.",
+          "repoName": "langchain-ai/langgraph"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:11.978190+00:00",
+        "end": "2026-12-13T13:32:14.891590+00:00",
+        "seconds": 2.9134,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/tree/main/libs/checkpoint langgraph checkpoint BaseCheckpointSaver SqliteSaver PostgresSaver",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:11.979095+00:00",
+        "end": "2026-12-13T13:32:13.669510+00:00",
+        "seconds": 1.690415,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:docs.langchain.com/oss/python/langgraph persistence checkpointer BaseCheckpointSaver SQLite Postgres",
+          "search_depth": "advanced"
+        }
+      }
+    ]
+  },
+  {
+    "case": "name_only",
+    "root_id": "fce53a7b-fc1c-4263-a6e4-040ccd0ebdc3",
+    "total_tokens": 121792,
+    "total_cost": "0.00645316",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "name_only",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v1",
+      "thread_id": "name_only-9ae02b63-fe8d-4362-b7ac-3cfdd9360030"
+    },
+    "tool_count": 13,
+    "invalid_site_queries": 0,
+    "first_model_input_contains_original_review": false,
+    "first_model_input_contains_current_followup": false,
+    "slowest_leaf": {
+      "name": "ask_wiki_question",
+      "seconds": 10.686537
+    },
+    "tools": [
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:24.984973+00:00",
+        "end": "2026-12-13T13:32:28.325047+00:00",
+        "seconds": 3.340074,
+        "error": null,
+        "inputs": {
+          "include_published_date": true,
+          "max_results": 10,
+          "query": "HTTPX Python library official GitHub repository latest release",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:24.985653+00:00",
+        "end": "2026-12-13T13:32:27.865656+00:00",
+        "seconds": 2.880003,
+        "error": null,
+        "inputs": {
+          "include_published_date": true,
+          "max_results": 10,
+          "query": "site:github.com/encode/httpx/releases httpx release",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:24.986282+00:00",
+        "end": "2026-12-13T13:32:26.840691+00:00",
+        "seconds": 1.854409,
+        "error": null,
+        "inputs": {
+          "include_published_date": true,
+          "max_results": 10,
+          "query": "site:github.com/encode/httpx security advisory vulnerability",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "read_wiki_structure",
+        "start": "2026-12-13T13:32:24.986808+00:00",
+        "end": "2026-12-13T13:32:25.243649+00:00",
+        "seconds": 0.256841,
+        "error": null,
+        "inputs": {
+          "repoName": "encode/httpx"
+        }
+      },
+      {
+        "name": "ask_wiki_question",
+        "start": "2026-12-13T13:32:31.488692+00:00",
+        "end": "2026-12-13T13:32:42.175229+00:00",
+        "seconds": 10.686537,
+        "error": null,
+        "inputs": {
+          "question": "Describe the library's main code architecture/components, focusing on the public client APIs, core request/response/URL models, and transport layer. Ground this in repository structure or source components; avoid assumptions about release status.",
+          "repoName": "encode/httpx"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:32:31.489519+00:00",
+        "end": "2026-12-13T13:32:31.588692+00:00",
+        "seconds": 0.099173,
+        "error": null,
+        "inputs": {
+          "format": "markdown",
+          "urls": [
+            "https://github.com/encode/httpx/releases/tag/0.29.0",
+            "https://github.com/encode/httpx/blob/master/LICENSE",
+            "https://github.com/encode/httpx/security/advisories?state=published"
+          ]
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:31.490098+00:00",
+        "end": "2026-12-13T13:32:34.179555+00:00",
+        "seconds": 2.689457,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/encode/httpx/blob/master/LICENSE SPDX-License-Identifier httpx",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:31.490639+00:00",
+        "end": "2026-12-13T13:32:36.344697+00:00",
+        "seconds": 4.854058,
+        "error": null,
+        "inputs": {
+          "include_published_date": true,
+          "max_results": 10,
+          "query": "encode httpx news 2026 release 0.29.0 1.0 beta security advisory GHSA-h8pj-cxx2-jfg2",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:46.125919+00:00",
+        "end": "2026-12-13T13:32:49.233517+00:00",
+        "seconds": 3.107598,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/encode/httpx \"BSD-3-Clause\" pyproject.toml",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:46.126605+00:00",
+        "end": "2026-12-13T13:32:47.846897+00:00",
+        "seconds": 1.720292,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:nvd.nist.gov/vuln/detail/CVE-2026-142228 httpx",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:46.127124+00:00",
+        "end": "2026-12-13T13:32:47.308877+00:00",
+        "seconds": 1.181753,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:nvd.nist.gov/vuln/detail/CVE-2026-142229 httpx",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:46.127661+00:00",
+        "end": "2026-12-13T13:32:48.306301+00:00",
+        "seconds": 2.17864,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/encode/httpx/releases/tag/0.29.0 httpx 0.29.0 November 26 2026",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:32:52.692264+00:00",
+        "end": "2026-12-13T13:32:53.520712+00:00",
+        "seconds": 0.828448,
+        "error": null,
+        "inputs": {
+          "format": "markdown",
+          "urls": [
+            "https://github.com/advisories/GHSA-f8mw-528c-5fc8",
+            "https://github.com/advisories/GHSA-43xr-r7wq-4q5v",
+            "https://github.com/encode/httpx/blob/master/pyproject.toml"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "disallowed_license",
+    "root_id": "65b7a6ea-1d8b-4365-94b7-7d4f44124b05",
+    "total_tokens": 51715,
+    "total_cost": "0.00405189",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "disallowed_license",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v1",
+      "thread_id": "disallowed_license-96ec3d45-78b9-42d3-8634-547c8cd5bc0d"
+    },
+    "tool_count": 8,
+    "invalid_site_queries": 0,
+    "first_model_input_contains_original_review": false,
+    "first_model_input_contains_current_followup": false,
+    "slowest_leaf": {
+      "name": "ask_wiki_question",
+      "seconds": 8.618636
+    },
+    "tools": [
+      {
+        "name": "ask_wiki_question",
+        "start": "2026-12-13T13:32:58.789609+00:00",
+        "end": "2026-12-13T13:33:07.408245+00:00",
+        "seconds": 8.618636,
+        "error": null,
+        "inputs": {
+          "question": "For django/django, outline the major main code components and what each does, focusing on package/module architecture rather than history.",
+          "repoName": "django/django"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:58.790418+00:00",
+        "end": "2026-12-13T13:33:01.941689+00:00",
+        "seconds": 3.151271,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/django/django/releases Django latest release",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:58.791076+00:00",
+        "end": "2026-12-13T13:33:01.954893+00:00",
+        "seconds": 3.163817,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "Django latest release version date official download release notes",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:58.791630+00:00",
+        "end": "2026-12-13T13:33:02.588144+00:00",
+        "seconds": 3.796514,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "Django security releases 2026 official security archive",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:32:58.792139+00:00",
+        "end": "2026-12-13T13:33:02.067120+00:00",
+        "seconds": 3.274981,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "django/django LICENSE SPDX MIT license GitHub",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:33:09.960142+00:00",
+        "end": "2026-12-13T13:33:10.478506+00:00",
+        "seconds": 0.518364,
+        "error": null,
+        "inputs": {
+          "format": "markdown",
+          "query": "latest official version release date and complete license identifier or license terms",
+          "urls": [
+            "https://www.djangoproject.com/download/",
+            "https://docs.djangoproject.com/en/6.1/releases/6.1.4/",
+            "https://raw.githubusercontent.com/django/django/main/LICENSE"
+          ]
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:33:09.960830+00:00",
+        "end": "2026-12-13T13:33:11.502520+00:00",
+        "seconds": 1.54169,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:djangoproject.com/weblog/2026/dec/02 Django security releases 6.1.4",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:33:09.961437+00:00",
+        "end": "2026-12-13T13:33:11.962981+00:00",
+        "seconds": 2.001544,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "Django 6.1.4 released December 2 2026 release notes",
+          "search_depth": "advanced"
+        }
+      }
+    ]
+  },
+  {
+    "case": "missing_repo",
+    "root_id": "cd38d452-7100-456e-818e-bf807b8e4c47",
+    "total_tokens": 8155,
+    "total_cost": "0.000691615",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "missing_repo",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v1",
+      "thread_id": "missing_repo-eeafbd0e-edf9-4746-b240-90a040c33b03"
+    },
+    "tool_count": 2,
+    "invalid_site_queries": 0,
+    "first_model_input_contains_original_review": false,
+    "first_model_input_contains_current_followup": false,
+    "slowest_leaf": {
+      "name": "tavily_search",
+      "seconds": 3.861248
+    },
+    "tools": [
+      {
+        "name": "read_wiki_structure",
+        "start": "2026-12-13T13:33:16.978173+00:00",
+        "end": "2026-12-13T13:33:17.267676+00:00",
+        "seconds": 0.289503,
+        "error": null,
+        "inputs": {
+          "repoName": "maya-library-scout-course/private-repository-not-public-7f4b9c2d"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:33:16.978772+00:00",
+        "end": "2026-12-13T13:33:20.840020+00:00",
+        "seconds": 3.861248,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "\"maya-library-scout-course/private-repository-not-public-7f4b9c2d\"",
+          "search_depth": "advanced"
+        }
+      }
+    ]
+  },
+  {
+    "case": "off_topic",
+    "root_id": "af15a724-e7f4-4b5a-af15-d5d08481aaeb",
+    "total_tokens": 1927,
+    "total_cost": "0.00003914",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "off_topic",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v1",
+      "thread_id": "off_topic-356bdc59-2c8d-405d-a107-d392462e90fc"
+    },
+    "tool_count": 0,
+    "invalid_site_queries": 0,
+    "first_model_input_contains_original_review": false,
+    "first_model_input_contains_current_followup": false,
+    "slowest_leaf": {
+      "name": "ChatOpenAI",
+      "seconds": 0.627542
+    },
+    "tools": []
+  },
+  {
+    "case": "full_review_v2",
+    "root_id": "8912d3d5-ff4d-43d3-82e9-3c17f79ebabf",
+    "total_tokens": 101741,
+    "total_cost": "0.006227135",
+    "metadata": {
+      "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+      "LANGSMITH_PROJECT": "library-scout",
+      "LANGSMITH_TRACING": "true",
+      "case": "full_review_v2",
+      "ls_integration": "langgraph",
+      "ls_run_depth": 0,
+      "prompt_revision": "v2-search-correctness",
+      "thread_id": "full_review_v2-855f67d5-9bde-4d17-8ae0-31998d7c7d65"
+    },
+    "tool_count": 9,
+    "invalid_site_queries": 0,
+    "first_model_input_contains_original_review": true,
+    "first_model_input_contains_current_followup": false,
+    "slowest_leaf": {
+      "name": "ask_wiki_question",
+      "seconds": 8.641594
+    },
+    "tools": [
+      {
+        "name": "ask_wiki_question",
+        "start": "2026-12-13T13:34:42.107519+00:00",
+        "end": "2026-12-13T13:34:50.749113+00:00",
+        "seconds": 8.641594,
+        "error": null,
+        "inputs": {
+          "question": "Describe the repository's main code components and architecture, focusing on key packages/modules and their responsibilities. Keep concise.",
+          "repoName": "langchain-ai/langgraph"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:34:42.108308+00:00",
+        "end": "2026-12-13T13:34:48.255614+00:00",
+        "seconds": 6.147306,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "langchain-ai/langgraph latest GitHub release version release date",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:34:42.108906+00:00",
+        "end": "2026-12-13T13:34:45.875894+00:00",
+        "seconds": 3.766988,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "LangGraph security advisories vulnerability GitHub advisory",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:34:42.109528+00:00",
+        "end": "2026-12-13T13:34:48.424983+00:00",
+        "seconds": 6.315455,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "langchain-ai/langgraph LICENSE SPDX identifier repository",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:34:42.110099+00:00",
+        "end": "2026-12-13T13:34:44.229217+00:00",
+        "seconds": 2.119118,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "LangGraph release news 2026 LangChain",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:34:53.685280+00:00",
+        "end": "2026-12-13T13:34:53.934023+00:00",
+        "seconds": 0.248743,
+        "error": null,
+        "inputs": {
+          "format": "markdown",
+          "query": "latest version release date latest security advisories affecting LangGraph published dates and fixed versions",
+          "urls": [
+            "https://pypi.org/project/langgraph/",
+            "https://github.com/langchain-ai/langgraph/security/advisories",
+            "https://github.com/langchain-ai/langgraph/releases"
+          ]
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:34:53.685938+00:00",
+        "end": "2026-12-13T13:34:56.268955+00:00",
+        "seconds": 2.583017,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/releases/tag/ langgraph==1.3.3 December 2026",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_search",
+        "start": "2026-12-13T13:34:53.686584+00:00",
+        "end": "2026-12-13T13:34:56.307498+00:00",
+        "seconds": 2.620914,
+        "error": null,
+        "inputs": {
+          "max_results": 10,
+          "query": "site:github.com/langchain-ai/langgraph/security/advisories LangGraph advisory November 2026 December 2026 fixed version",
+          "search_depth": "advanced"
+        }
+      },
+      {
+        "name": "tavily_extract",
+        "start": "2026-12-13T13:34:59.453378+00:00",
+        "end": "2026-12-13T13:35:04.465764+00:00",
+        "seconds": 5.012386,
+        "error": null,
+        "inputs": {
+          "format": "markdown",
+          "query": "verify release date and version; advisory publish date impacted and fixed package versions; SPDX license text",
+          "urls": [
+            "https://pypi.org/project/langgraph/1.3.3/",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-6hmw-9432-67qq",
+            "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-8prr-f582-jqq3",
+            "https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/LICENSE"
+          ]
+        }
+      }
+    ]
+  }
+]

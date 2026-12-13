@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ask_wiki_question",
+    "description": "Ask any question about a GitHub repository's codebase and get an AI-powered answer\ngrounded in its DeepWiki."
+  },
+  {
+    "name": "read_wiki_contents",
+    "description": "View documentation about a GitHub repository."
+  },
+  {
+    "name": "read_wiki_structure",
+    "description": "Get a list of documentation topics for a GitHub repository."
+  }
+]
