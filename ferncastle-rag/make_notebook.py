@@ -1,26 +1,30 @@
 from pathlib import Path
 import nbformat as nbf
+import base64, io, zipfile
 ROOT=Path(__file__).resolve().parent
 md,code=nbf.v4.new_markdown_cell,nbf.v4.new_code_cell
-base='https://raw.githubusercontent.com/mayabarak00/colab-demo/codex/ferncastle-rag/ferncastle-rag/'
+bundle=io.BytesIO()
+with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
+    for filename in ['app.py','cases.py','Ferncastle_Home_Policy.pdf','data/ferncastle_seed.sql','data/customers.csv','data/products.csv','data/orders.csv','data/order_items.csv']:
+        z.write(ROOT/filename,filename)
+payload=base64.b64encode(bundle.getvalue()).decode('ascii')
 cells=[md('''# Ferncastle Home — תרגיל RAG והזמנות
 
 הבוט משתמש במדיניות PDF שנחפשת באמצעות embeddings, ובהזמנות מתוך מסד נתונים לקריאה בלבד.
 הלקוח נקבע על ידי האפליקציה. תאריך התרגיל הקבוע: 15 בפברואר 2027.
 הנתונים פיקטיביים. מפתחות אינם נשמרים בקוד או בפלט.
 
-## 1. התקנה והורדת קבצי המטלה'''),
+## 1. התקנה ופתיחת קבצי המטלה הארוזים במחברת'''),
 code('%pip install -q openai==3.68.0 langsmith==0.16.12 "psycopg[binary]==3.3.10" pypdf==7.4.2 numpy==2.5.5'),
 code(f'''from pathlib import Path
-from urllib.request import urlretrieve
-BASE = {base!r}
+import io, zipfile, base64
+PAYLOAD = {payload!r}
 WORK = Path('/content/ferncastle-rag')
 WORK.mkdir(exist_ok=True)
-for filename in ['app.py','cases.py','Ferncastle_Home_Policy.pdf','data/ferncastle_seed.sql','data/customers.csv','data/products.csv','data/orders.csv','data/order_items.csv']:
-    destination = WORK / filename
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    urlretrieve(BASE + filename, destination)
-print('Homework files downloaded from the public submission repository.')'''),
+with zipfile.ZipFile(io.BytesIO(base64.b64decode(PAYLOAD))) as archive:
+    assert all(not n.startswith('/') and '..' not in Path(n).parts for n in archive.namelist())
+    archive.extractall(WORK)
+print('Bundled homework files ready; no repository download is required.')'''),
 md('''## 2. Secrets
 דרושים OPENAI_API_KEY ו־SUPABASE_DB_URI של הפרויקט שלך. LANGSMITH_API_KEY מאפשר לשמור עקבות.
 ה־URI הוא מחרוזת Postgres, עם סיסמת מסד הנתונים. אין להדפיס אותה.
