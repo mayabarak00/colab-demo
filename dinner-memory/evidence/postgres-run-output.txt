@@ -1,0 +1,95 @@
+EMPTY STORE CHECK
+(empty Store for this family)
+(empty Store for this family)
+=== T1 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-01] Hi! We're four: me, my husband Tom, Adam (8) and Lily (5). Adam is allergic to nuts, and Tom can't stand mushrooms. What can I make tonight in 20 minutes or less?
+  -> From your recipe list, you can make: Tomato Pasta (20 minutes), Vegetable Stir-Fry (20 minutes), Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+CHECK: PASS
+=== T2 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-02] We made the tomato pasta last night. I only have 10 minutes today, what can I make?
+  -> From your recipe list, you can make: Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+CHECK: PASS
+=== T3 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-03] I'm exhausted. In the end we ordered pizza last night. 10 minutes again, any idea?
+  -> From your recipe list, you can make: Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+CHECK: PASS
+=== T4 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-04] My sister is coming for dinner tonight, and she's vegan. What can I make in 20 minutes?
+  -> From your recipe list, you can make: Vegetable Stir-Fry (20 minutes). The guest’s diet applies to this request only.
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+CHECK: PASS
+=== T5 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-05] We made the stir-fry yesterday and everyone loved it! What about tonight, up to 20 minutes?
+  -> From your recipe list, you can make: Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "evidence": "We made the stir-fry yesterday and everyone loved it!", "reported_on": "2027-03-05"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+CHECK: PASS
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "evidence": "We made the stir-fry yesterday and everyone loved it!", "reported_on": "2027-03-05"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+PHASE 1 COMPLETE: T1-T5 passed in order. Restart the Python session now; do not clear the Store.
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "evidence": "We made the stir-fry yesterday and everyone loved it!", "reported_on": "2027-03-05"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "evidence": "Adam is allergic to nuts", "ingredient": "nuts", "reported_on": "2027-03-01"}}
+PASS: new Python process; identical memories reloaded from PostgresStore.
+
+=== T6 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-08] Great news: the doctor says Adam is no longer allergic to nuts! What can I make in 15 minutes?
+  -> From your recipe list, you can make: Pesto Gnocchi (15 minutes), Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "evidence": "We made the stir-fry yesterday and everyone loved it!", "reported_on": "2027-03-05"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+CHECK: PASS
+=== T7 LIVE MODEL + POSTGRES ===
+[rina, 2027-03-08] What did we have for dinner last week?
+  -> Last week’s confirmed dinners: 2027-03-01: Tomato Pasta; 2027-03-02: Pizza (ordered); 2027-03-04: Vegetable Stir-Fry
+
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "evidence": "We made the stir-fry yesterday and everyone loved it!", "reported_on": "2027-03-05"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "evidence": "In the end we ordered pizza last night.", "reported_on": "2027-03-03"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "evidence": "We made the tomato pasta last night.", "reported_on": "2027-03-02"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "evidence": "Tom can't stand mushrooms", "ingredient": "mushrooms", "reported_on": "2027-03-01"}}
+CHECK: PASS
+=== T8 LIVE MODEL + POSTGRES ===
+[dan, 2027-03-08] Do we have any allergies at home?
+  -> I do not know your family’s allergies or dislikes yet. You can tell me.
+
+(empty Store for this family)
+CHECK: PASS
+PHASE 2 COMPLETE: T6-T8 passed with Postgres after the real restart.
+
+T1 PASS
+T2 PASS
+T3 PASS
+T4 PASS
+T5 PASS
+T6 PASS
+T7 PASS
+T8 PASS
+Reported tests: 8
