@@ -1,0 +1,14 @@
+[
+  {"name": "Tomato Pasta", "minutes": 20, "contains": ["gluten"]},
+  {"name": "Mushroom Risotto", "minutes": 40, "contains": ["mushrooms", "dairy"]},
+  {"name": "Pad Thai", "minutes": 30, "contains": ["nuts", "eggs"]},
+  {"name": "Chicken Schnitzel", "minutes": 35, "contains": ["meat", "gluten", "eggs"]},
+  {"name": "Lentil Soup", "minutes": 45, "contains": []},
+  {"name": "Beef Chili", "minutes": 50, "contains": ["meat"]},
+  {"name": "Shakshuka", "minutes": 25, "contains": ["eggs"]},
+  {"name": "Baked Salmon", "minutes": 25, "contains": ["fish"]},
+  {"name": "Pesto Gnocchi", "minutes": 15, "contains": ["nuts", "dairy", "gluten"]},
+  {"name": "Vegetable Stir-Fry", "minutes": 20, "contains": []},
+  {"name": "Cheese Omelette", "minutes": 10, "contains": ["eggs", "dairy"]},
+  {"name": "Mushroom Burgers", "minutes": 30, "contains": ["mushrooms", "gluten"]}
+]
