@@ -8,7 +8,9 @@ Maya Barak. A LangGraph dinner helper using PostgresStore + PostgresSaver on Sup
 - Agent, tools, self-contained Colab notebook and eight ordered test cells: implemented.
 - Seven offline tests: passed (scripted interpretations + in-memory persistence, not live model evidence).
 - Actual model + Supabase T1–T8, real restart between T5/T6 and required screenshot: **pending**.
-- Public GitHub / Colab submission links: **pending publication**.
+- Public code: https://github.com/mayabarak00/colab-demo/tree/codex/dinner-memory/dinner-memory
+- Public Colab source: https://colab.research.google.com/github/mayabarak00/colab-demo/blob/codex/dinner-memory/dinner-memory/dinner-memory.ipynb
+- Working Drive notebook: https://colab.research.google.com/drive/1vt0LRBBzVtIor9YVTI1Gr18FZF9ATbCX (live test execution pending secret-access approval).
 - Reflection: pending real observations; no fabricated failure report.
 
 ## Run in Colab
