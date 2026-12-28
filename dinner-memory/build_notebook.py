@@ -10,12 +10,12 @@ md('''# What's for Dinner? — long-term memory and tools
 
 A LangGraph dinner helper with family-isolated PostgresStore memory and PostgresSaver conversations. No RAG, no embeddings, no semantic search. The provided recipe list is filtered in Python; only confirmed dinners count toward the seven-day exclusion.
 
-**Evidence status:** this notebook has not yet been run against a real model/Supabase. Empty output cells are intentional, not completed test evidence. Seven offline tests pass separately using scripted interpretations and in-memory storage.
+**Evidence status:** nine offline tests pass. All eight scenarios also passed with the real OpenAI model in a separate InMemoryStore preflight after two fixes (see evidence/live-model-preflight.ipynb). The required Supabase test cells below remain unexecuted: the stored connection returns a tenant-identification error. These empty cells are not completed persistence evidence.
 
 ## How to run
 1. In Colab Secrets, configure `OPENAI_API_KEY` and `SUPABASE_DB_URI` (Session pooler URI). Grant this notebook access yourself; never put values into code.
-2. Run **A1–A4**, then **B0–B5** in order. B0 clears only the synthetic homework families `rina` and `dan` in `dinner_homework`.
-3. Use **Runtime → Restart session** after B5. Run **A1–A4 again**, skip B0–B5, then run **C0–C3**. C0 checks that the Python process really changed and the Store matches the pre-restart snapshot.
+2. Run **A1–A4**, then **B0–B6** in order. B0 clears only the synthetic homework families `rina` and `dan` in `dinner_homework`.
+3. Use **Runtime → Restart session** after B6. Run **A1–A4 again**, skip B0–B6, then run **C0–C3**. C0 checks that the Python process really changed and the Store matches the pre-restart snapshot.
 4. Open the `dinner_homework.store` table in Supabase after T8, take a screenshot showing only the synthetic memory rows, and attach it to the final cell. Save the executed notebook including outputs and update reflection.md based on actual observations.
 ''')
 md('## Memory design\n\n'+(ROOT/'memory-design.md').read_text(encoding='utf-8'))
@@ -109,7 +109,7 @@ md('''### Required screenshot after T8
 **Not captured yet.** In Supabase Table Editor select schema `dinner_homework`, table `store`. Show the synthetic Rina constraints/dinners and the absence of Dan memories. Exclude connection strings, API keys and unrelated tables. Insert the actual screenshot here before submission.
 
 ### Reflection (4–6 sentences)
-**Pending the live run.** The offline tests passed; they cannot establish which live test failed first or prove runtime persistence. After the run, report the first observed failure (or explicitly say none failed), whether it involved saving/reading/using memory, any inappropriate saved item, and how semantic constraint keys plus confirmed-dinner history differ from the classroom facts/summary design. Never describe an expected answer as an observed result.
+The first live-model preflight failure was T2: memory was saved, but the request was routed as update-only. The model also saved a broad quote in Tom's fact containing Adam's obsolete allergy. Both issues were corrected; all eight real-model preflight cases and nine local tests now pass. This was in-memory validation only. See reflection.md and the authentic preflight notebook; the actual Supabase run and restart remain pending, and no persistence claim is made here.
 ''')
 nb={'cells':cells,'metadata':{'colab':{'name':'dinner-memory.ipynb','provenance':[]},'kernelspec':{'display_name':'Python 3','name':'python3'},'language_info':{'name':'python','version':'3.12'}},'nbformat':4,'nbformat_minor':5}
 for i,c in enumerate(cells): c['id']=f'dinner-{i:02d}'

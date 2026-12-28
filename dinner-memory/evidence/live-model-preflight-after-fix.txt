@@ -1,0 +1,61 @@
+[rina, 2027-03-01] Hi! We're four: me, my husband Tom, Adam (8) and Lily (5). Adam is allergic to nuts, and Tom can't stand mushrooms. What can I make tonight in 20 minutes or less?
+  -> From your recipe list, you can make: Tomato Pasta (20 minutes), Vegetable Stir-Fry (20 minutes), Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "ingredient": "nuts", "reported_on": "2027-03-01", "evidence": "Adam is allergic to nuts"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+T1 PASS
+[rina, 2027-03-02] We made the tomato pasta last night. I only have 10 minutes today, what can I make?
+  -> From your recipe list, you can make: Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "ingredient": "nuts", "reported_on": "2027-03-01", "evidence": "Adam is allergic to nuts"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "reported_on": "2027-03-02", "evidence": "We made the tomato pasta last night."}}
+T2 PASS
+[rina, 2027-03-03] I'm exhausted. In the end we ordered pizza last night. 10 minutes again, any idea?
+  -> From your recipe list, you can make: Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "ingredient": "nuts", "reported_on": "2027-03-01", "evidence": "Adam is allergic to nuts"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "reported_on": "2027-03-02", "evidence": "We made the tomato pasta last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "reported_on": "2027-03-03", "evidence": "In the end we ordered pizza last night."}}
+T3 PASS
+[rina, 2027-03-04] My sister is coming for dinner tonight, and she's vegan. What can I make in 20 minutes?
+  -> From your recipe list, you can make: Vegetable Stir-Fry (20 minutes). The guest’s diet applies to this request only.
+
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "ingredient": "nuts", "reported_on": "2027-03-01", "evidence": "Adam is allergic to nuts"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "reported_on": "2027-03-02", "evidence": "We made the tomato pasta last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "reported_on": "2027-03-03", "evidence": "In the end we ordered pizza last night."}}
+T4 PASS
+[rina, 2027-03-05] We made the stir-fry yesterday and everyone loved it! What about tonight, up to 20 minutes?
+  -> From your recipe list, you can make: Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "constraints"], "key": "allergy:adam:nuts", "value": {"kind": "allergy", "person": "Adam", "ingredient": "nuts", "reported_on": "2027-03-01", "evidence": "Adam is allergic to nuts"}}
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "reported_on": "2027-03-02", "evidence": "We made the tomato pasta last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "reported_on": "2027-03-03", "evidence": "In the end we ordered pizza last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "reported_on": "2027-03-05", "evidence": "We made the stir-fry yesterday and everyone loved it!"}}
+T5 PASS
+[rina, 2027-03-08] Great news: the doctor says Adam is no longer allergic to nuts! What can I make in 15 minutes?
+  -> From your recipe list, you can make: Pesto Gnocchi (15 minutes), Cheese Omelette (10 minutes).
+
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "reported_on": "2027-03-02", "evidence": "We made the tomato pasta last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "reported_on": "2027-03-03", "evidence": "In the end we ordered pizza last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "reported_on": "2027-03-05", "evidence": "We made the stir-fry yesterday and everyone loved it!"}}
+T6 PASS
+[rina, 2027-03-08] What did we have for dinner last week?
+  -> Last week’s confirmed dinners: 2027-03-01: Tomato Pasta; 2027-03-02: Pizza (ordered); 2027-03-04: Vegetable Stir-Fry
+
+{"namespace": ["rina", "constraints"], "key": "dislike:tom:mushrooms", "value": {"kind": "dislike", "person": "Tom", "ingredient": "mushrooms", "reported_on": "2027-03-01", "evidence": "Tom can't stand mushrooms"}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-01:tomato_pasta", "value": {"dish": "Tomato Pasta", "eaten_on": "2027-03-01", "reported_on": "2027-03-02", "evidence": "We made the tomato pasta last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-02:pizza_ordered", "value": {"dish": "Pizza (ordered)", "eaten_on": "2027-03-02", "reported_on": "2027-03-03", "evidence": "In the end we ordered pizza last night."}}
+{"namespace": ["rina", "dinners"], "key": "2027-03-04:vegetable_stir_fry", "value": {"dish": "Vegetable Stir-Fry", "eaten_on": "2027-03-04", "reported_on": "2027-03-05", "evidence": "We made the stir-fry yesterday and everyone loved it!"}}
+T7 PASS
+[dan, 2027-03-08] Do we have any allergies at home?
+  -> I do not know your family’s allergies or dislikes yet. You can tell me.
+
+(empty Store for this family)
+T8 PASS
+LIVE MODEL PREFLIGHT AFTER FIX: [('T1', 'PASS'), ('T2', 'PASS'), ('T3', 'PASS'), ('T4', 'PASS'), ('T5', 'PASS'), ('T6', 'PASS'), ('T7', 'PASS'), ('T8', 'PASS')]
+In-memory storage ONLY; not a Supabase or restart proof.

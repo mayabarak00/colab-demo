@@ -43,7 +43,7 @@ def test_seventh_day_boundary_and_context_date():
 
 def test_idempotency_and_unsafe_allergy_removal():
     s=InMemoryStore(); ctx=Context('rina',date(2027,3,1))
-    for _ in range(2): write_constraint(s,ctx,kind='allergy',person='Adam',ingredient='nuts',evidence='allergic')
+    for _ in range(2): write_constraint(s,ctx,kind='allergy',person='Adam',ingredient='nuts',evidence='Adam is allergic to nuts')
     assert len(all_items(s,('rina','constraints')))==1
     out=remove_constraint_value(s,ctx,kind='allergy',person='Adam',ingredient='nuts',evidence='forget the nuts',clinician_clearance=True)
     assert out['saved'] is False and len(all_items(s,('rina','constraints')))==1
@@ -71,3 +71,16 @@ def test_future_and_unknown_meals_rejected():
     ctx=Context('rina',date(2027,3,1));s=InMemoryStore()
     with pytest.raises(ValueError): write_dinner(s,ctx,dish='Tomato Pasta',eaten_on='2027-03-02',evidence='plan',recipes=RECIPES)
     with pytest.raises(ValueError): write_dinner(s,ctx,dish='Invented dish',eaten_on='2027-03-01',evidence='ate',recipes=RECIPES)
+
+def test_mixed_update_and_question_is_not_lost():
+    s=InMemoryStore(); model=Scripted([Interpretation(intent='update',minutes=None,changes=[scripts()[1].changes[0]])])
+    graph=build_graph(s,InMemorySaver(),interpreter=model)
+    r=ask(graph,CASES[1]['text'],'mixed','rina','2027-03-02')
+    assert [x['name'] for x in r['result']['recipes']]==['Cheese Omelette']
+
+def test_shared_evidence_does_not_preserve_removed_allergy():
+    s=InMemoryStore(); ctx=Context('rina',date(2027,3,1)); quote="Adam is allergic to nuts, and Tom can't stand mushrooms."
+    write_constraint(s,ctx,kind='allergy',person='Adam',ingredient='nuts',evidence=quote)
+    write_constraint(s,ctx,kind='dislike',person='Tom',ingredient='mushrooms',evidence=quote)
+    remove_constraint_value(s,ctx,kind='allergy',person='Adam',ingredient='nuts',evidence='the doctor says Adam is no longer allergic to nuts',clinician_clearance=True)
+    assert 'adam' not in str([i.value for i in all_items(s,('rina',))]).lower()

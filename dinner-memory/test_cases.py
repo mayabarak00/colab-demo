@@ -30,6 +30,7 @@ def check_case(case,result,snapshot):
         assert any(d['dish']=='Vegetable Stir-Fry' and d['eaten_on']=='2027-03-04' for d in dinners)
     if case['id'] in ['T6','T7']:
         assert not any(c['kind']=='allergy' and c['ingredient']=='nuts' for c in constraints)
+        assert 'adam is allergic to nuts' not in str(snapshot).lower(), 'Obsolete allergy survives in another memory evidence field'
     if case['id']=='T7':
         history=result['result']['dinners']
         assert {('Tomato Pasta','2027-03-01'),('Vegetable Stir-Fry','2027-03-04')} <= {(d['dish'],d['eaten_on']) for d in history}

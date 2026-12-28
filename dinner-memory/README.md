@@ -6,12 +6,13 @@ Maya Barak. A LangGraph dinner helper using PostgresStore + PostgresSaver on Sup
 
 - memory-design.md and prompt.md: written.
 - Agent, tools, self-contained Colab notebook and eight ordered test cells: implemented.
-- Seven offline tests: passed (scripted interpretations + in-memory persistence, not live model evidence).
+- Nine offline tests: passed (scripted interpretations + in-memory persistence).
+- Live OpenAI preflight: all eight scenarios passed after two fixes, using InMemoryStore. Authentic outputs are in evidence/live-model-preflight.ipynb; this does not prove Supabase persistence.
 - Actual model + Supabase T1–T8, real restart between T5/T6 and required screenshot: **pending**.
 - Public code: https://github.com/mayabarak00/colab-demo/tree/codex/dinner-memory/dinner-memory
 - Public Colab source: https://colab.research.google.com/github/mayabarak00/colab-demo/blob/codex/dinner-memory/dinner-memory/dinner-memory.ipynb
-- Working Drive notebook: https://colab.research.google.com/drive/1vt0LRBBzVtIor9YVTI1Gr18FZF9ATbCX (live test execution pending secret-access approval).
-- Reflection: pending real observations; no fabricated failure report.
+- Working Drive notebook: https://colab.research.google.com/drive/1vt0LRBBzVtIor9YVTI1Gr18FZF9ATbCX (secret access approved; Supabase currently returns a tenant identification error).
+- Reflection: records the observed first live-model failure and fixes; final Supabase observations are still pending.
 
 ## Run in Colab
 
