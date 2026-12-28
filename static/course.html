@@ -1,0 +1,12 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SousChef | סוכן הקורס</title><link rel="stylesheet" href="/style.css">
+<body><main style="margin:0 auto;max-width:1000px;padding:32px"><a href="/">חזרה לסביבת השף ←</a>
+<header><div><div class="eyebrow">SOUSCHEF · LANGGRAPH</div><h1>העוזר שעובד איתך.</h1><p>הדרכה עם מקורות, זיכרון בין שיחות וטיוטות בשליטת השף.</p></div></header>
+<div class="notice">סביבת שף יחיד מקומית, ללא התחברות והרשאות משתמשים אמיתיות. חומרי ההדרכה מומצאים. הודעות ותוצאות כלים נשלחות למודל; יש להזין נתוני הדגמה בלבד. אישור טיוטה אינו שיבוץ עובד או אישור כשירות. ההפעלה משתמשת ב־API בתשלום.</div>
+<p id="backend" role="status">הזיכרון יתחבר בעת ההודעה הראשונה. עם Supabase הוא נשמר בין הפעלות; בלעדיו הוא זמני.</p>
+<button id="new">שיחה חדשה</button><span id="thread"></span>
+<div id="conversation" aria-live="polite" style="white-space:pre-wrap;line-height:1.8;margin:24px 0"></div>
+<form id="form"><label for="message">מה תרצי להכין או לברר?</label><textarea id="message" rows="3" required placeholder="למשל: מה חשוב לבדוק בהכנת דוקסל לוולינגטון?"></textarea><button id="send">שליחה לסוכן</button></form>
+<section id="review" hidden><h2>החלטת השף</h2><p>בדקי את הפרטים. הפעולה תישמר רק לאחר אישור.</p><pre id="proposal" style="white-space:pre-wrap;direction:rtl"></pre><button id="approve">אישור ושמירה</button><button id="reject">דחייה</button></section>
+<section><h2>טיוטות שנבדקו</h2><div id="drafts" style="white-space:pre-wrap">עדיין אין טיוטות.</div></section>
+<script src="/course.js"></script></main></body></html>
