@@ -30,6 +30,8 @@ repo = Path('/content/souschef-ops')
 if not repo.exists():
     subprocess.run(['git','clone','--branch','codex/chef-ops','--single-branch',
                     'https://github.com/mayabarak00/colab-demo.git',str(repo)],check=True)
+else:
+    subprocess.run(['git','-C',str(repo),'pull','--ff-only'],check=True)
 subprocess.run([sys.executable,'-m','pip','install','-q','-r',str(repo/'requirements.txt')],check=True)
 os.chdir(repo)
 sys.path.insert(0,str(repo))
@@ -123,6 +125,8 @@ md('''## תרחישי הצגה והערכת איכות
 
 יש לתעד הצלחות וכשלים בפועל. בדיקות הקוד אינן מחליפות בדיקת השף.
 ''')
+md('## בדיקות חיות בתשלום\nהבדיקות משתמשות רק במשתמשים מדומים ובודקות שליפה, מידע חסר, אישור, דחייה, זיכרון ומחיקה.\n')
+code("from live_checks import run_live_checks\nreport = run_live_checks(ChatOpenAI(model=MODEL_NAME,temperature=0,timeout=45,max_retries=1),store,saver,index)\n")
 code('resources.close()\n')
 notebook = {'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'}},'cells':cells}
 for number, cell in enumerate(cells):

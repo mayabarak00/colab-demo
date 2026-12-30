@@ -179,7 +179,8 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
     graph.add_node('assistant', assistant)
     graph.add_node('tools_and_review', execute)
     graph.add_edge(START, 'assistant')
-    graph.add_conditional_edges('assistant', lambda s: 'tools_and_review' if s['messages'][-1].tool_calls else END)
+    graph.add_conditional_edges('assistant', lambda s: 'tools_and_review' if s['messages'][-1].tool_calls else END,
+                                ['tools_and_review', END])
     graph.add_edge('tools_and_review', 'assistant')
     return graph.compile(store=store, checkpointer=checkpointer)
 
