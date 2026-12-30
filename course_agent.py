@@ -1,7 +1,8 @@
 """Course agent: checkpointed tool loop, scoped Store and human-reviewed drafts.
 
 Trusted Session is supplied by the application, never by model tool arguments.
-Approval here accepts a planning draft; it never certifies a cook or sends orders.
+When an operational bridge is connected, chef approval commits a validated shift.
+Employee competence remains an independently recorded human decision.
 """
 from dataclasses import dataclass
 from typing import Annotated, TypedDict
@@ -23,7 +24,7 @@ SYSTEM = """אתה SousChef Ops, עוזר לשף איציק בתכנון קלי�
 אל תמציא זמני בישול, טמפרטורות, מתכונים או נתוני עובדים שלא נמצאו.
 אין להסיק יכולת מעשית מתשובת עובד בצ'אט. תצפית ואישור שף נעשים בידי אדם.
 הכן טיוטת הדרכה או משמרת רק לפי פרטים מפורשים; שאל על חסרים.
-הכלי מציע טיוטה לאישור, ואינו משבץ בפועל או מאשר כשירות.
+טיוטה אינה שיבוץ. רק כאשר חיבור השיבוץ פעיל ואישור השף התקבל אפשר ליצור משמרת; אין אישור כשירות בצ׳אט.
 שמור רק העדפת ממשק מפורשת; אל תשמור אלרגיות, ציונים, סודות או השערות.
 העדפה חד-פעמית להיום אינה העדפה קבועה. לעולם אל תטען ששלחת הזמנה.
 """
@@ -46,6 +47,8 @@ class Session:
 class State(TypedDict):
     messages: Annotated[list, add_messages]
     rounds: int
+    prepared: dict
+    review_token: str | None
 
 
 def config_for(session, thread):
@@ -55,7 +58,7 @@ def config_for(session, thread):
             'metadata': {'project': 'souschef-ops', 'data': 'synthetic-demo'}}
 
 
-def build_agent(model, store, checkpointer, session, retrieve, workspace_summary=None):
+def build_agent(model, store, checkpointer, session, retrieve, workspace_summary=None, schedule_bridge=None):
     profile_ns = ('chef', session.workspace, session.user, 'preferences')
     draft_ns = ('chef', session.workspace, session.user, 'drafts')
 
@@ -94,7 +97,7 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
 
     @tool
     def draft_shift(employee_id: str, department: str, date: str, start: str, end: str) -> dict:
-        """Propose who works when; reviewed draft only, never an actual assignment."""
+        """Propose who works when. A connected scheduler commits only after chef review."""
         return dict(employee_id=employee_id, department=department, date=date, start=start, end=end)
 
     tools = [search_training, read_preferences, read_workspace, save_preference,
@@ -109,17 +112,52 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
             from langchain_core.messages import AIMessage
             return {'messages': [AIMessage(content='הגענו למגבלת הכלים. נא לצמצם את הבקשה; לא אושרה פעולה נוספת.') ]}
         prefs = {x.key: x.value for x in store.search(profile_ns, limit=20)}
-        response = bound.invoke([SystemMessage(content=SYSTEM + '\nהעדפות תצוגה מאושרות: ' +
+        scheduling = ('\nחיבור לשיבוץ פעיל: קרא read_workspace כדי לבחור מזהה עובד אמיתי. '
+                      'draft_shift בודק כשירות וחפיפות, מציג לשף את הפרטים ועוצר. '
+                      'רק אישור השף יוצר משמרת מאושרת בסידור. דווח לפי תוצאת הכלי; '
+                      'status=scheduled הוא שיבוץ בפועל, שגיאה אינה שיבוץ. אין להסמיך עובד בצ׳אט.'
+                      if schedule_bridge else '\nאין חיבור לסידור; אישור שומר טיוטה בלבד.')
+        response = bound.invoke([SystemMessage(content=SYSTEM + scheduling + '\nהעדפות תצוגה מאושרות: ' +
                                                json.dumps(prefs, ensure_ascii=False))] + state['messages'])
         return {'messages': [response], 'rounds': rounds + 1}
 
+    def prepare(state,config):
+        # Runs once before interrupt; its snapshot is persisted in the checkpoint.
+        # Do not recompute employee version inside a node restarted by resume.
+        prepared={}
+        for call in state['messages'][-1].tool_calls:
+            if schedule_bridge and call['name']=='draft_shift':
+                request_key=hashlib.sha256((config['configurable']['thread_id']+':'+call['id']).encode()).hexdigest()
+                try:
+                    prepared[call['id']]={'plan':schedule_bridge.prepare(call['args'],request_key)}
+                except (ValueError,KeyError,TypeError) as error:
+                    prepared[call['id']]={'error':str(error) if isinstance(error,ValueError) else 'פרטי השיבוץ אינם תקינים'}
+        valid={k:v for k,v in prepared.items() if 'plan' in v}
+        token=hashlib.sha256(json.dumps(valid,sort_keys=True,ensure_ascii=False).encode()).hexdigest() if valid else None
+        return {'prepared':prepared,'review_token':token}
+
     def execute(state, config):
         calls = state['messages'][-1].tool_calls
-        pending = [c for c in calls if c['name'] in writes]
+        prepared=state.get('prepared',{})
+        pending=[]
+        for call in calls:
+            if call['name'] in writes and 'error' not in prepared.get(call['id'],{}):
+                proposal=dict(call)
+                if 'plan' in prepared.get(call['id'],{}):
+                    plan=prepared[call['id']]['plan']
+                    proposal['args']=plan['payload']
+                    proposal['scheduling']={'employee_name':plan['employee_name'],
+                                            'employee_version':plan['employee_version'],
+                                            'effect':'create_approved_shift'}
+                pending.append(proposal)
         # No side effects before interrupt. Resume re-enters this node.
         decision = interrupt({'kind': 'chef_review', 'proposals': pending,
-                              'notice': 'אישור טיוטה בלבד; אין שיבוץ, הסמכה או הזמנה בפועל'}) if pending else None
+                              'review_token':state.get('review_token'),
+                              'notice': ('אישור הצעת משמרת ייצור משמרת מאושרת בסידור העבודה לאחר בדיקה חוזרת'
+                                         if state.get('review_token') else 'אישור טיוטה או העדפה בלבד; אין הסמכה או הזמנה בפועל')}) if pending else None
         approved = isinstance(decision, dict) and decision.get('approved') is True
+        if pending and state.get('review_token') and (not isinstance(decision,dict) or decision.get('review_token')!=state['review_token']):
+            raise ValueError('האישור אינו מתאים לגרסת ההצעה')
         outputs = []
         for call in calls:
             name, args = call['name'], call['args']
@@ -127,12 +165,21 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
             receipt_key = hashlib.sha256((config['configurable']['thread_id'] + ':' + call['id']).encode()).hexdigest()
             old = store.get(receipt_ns, receipt_key) if name in writes else None
             try:
-                if old:
+                if 'error' in prepared.get(call['id'],{}):
+                    result={'status':'blocked','error':prepared[call['id']]['error']}
+                elif old:
                     result = old.value
                 elif name not in lookup:
                     result = {'error': 'כלי לא מורשה'}
                 elif name in writes and not approved:
                     result = {'status': 'rejected', 'notice': 'לא נשמר דבר'}
+                elif name=='draft_shift' and schedule_bridge:
+                    plan=prepared[call['id']]['plan']
+                    shift=schedule_bridge.approve(plan)
+                    result={'id':receipt_key,'kind':name,'status':'scheduled' if shift['status']=='מאושרת' else 'requires_reapproval',
+                            'payload':plan['payload'],'reviewer':session.user,'shift_id':shift['id'],
+                            'shift':shift,'notice':'המשמרת מופיעה בסידור העבודה'}
+                    store.put(draft_ns,receipt_key,result)
                 elif name in ('draft_training', 'draft_shift'):
                     if session.role != 'chef':
                         raise ValueError('טיוטות תפעוליות דורשות תפקיד שף')
@@ -168,8 +215,8 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
                     result = {'status': 'deleted', 'key': args['key']}
                 else:
                     result = lookup[name].invoke(args)
-            except (ValueError, KeyError, TypeError):
-                result = {'error': 'הכלי לא בוצע: בדקו הרשאות, מקור ושדות נדרשים'}
+            except (ValueError, KeyError, TypeError) as error:
+                result = {'status':'blocked','error':str(error) if isinstance(error,ValueError) else 'הכלי לא בוצע: בדקו הרשאות, מקור ושדות נדרשים'}
             if name in writes and not old:
                 store.put(receipt_ns, receipt_key, result)
             outputs.append(ToolMessage(content=json.dumps(result, ensure_ascii=False), tool_call_id=call['id']))
@@ -177,10 +224,12 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
 
     graph = StateGraph(State)
     graph.add_node('assistant', assistant)
+    graph.add_node('prepare_review',prepare)
     graph.add_node('tools_and_review', execute)
     graph.add_edge(START, 'assistant')
-    graph.add_conditional_edges('assistant', lambda s: 'tools_and_review' if s['messages'][-1].tool_calls else END,
-                                ['tools_and_review', END])
+    graph.add_conditional_edges('assistant', lambda s: 'prepare_review' if s['messages'][-1].tool_calls else END,
+                                ['prepare_review', END])
+    graph.add_edge('prepare_review','tools_and_review')
     graph.add_edge('tools_and_review', 'assistant')
     return graph.compile(store=store, checkpointer=checkpointer)
 
@@ -189,13 +238,30 @@ def ask(graph, session, thread, message):
     config = config_for(session, thread)
     if graph.get_state(config).next:
         raise ValueError('יש טיוטה הממתינה להחלטה; אשרו או דחו אותה לפני בקשה חדשה')
-    return graph.invoke({'messages': [('user', message)], 'rounds': 0}, config)
+    return graph.invoke({'messages': [('user', message)], 'rounds': 0,'prepared':{},'review_token':None}, config)
 
 
-def review(graph, session, thread, approved):
+def review(graph, session, thread, approved, review_token=None):
     if type(approved) is not bool:
         raise ValueError('Approval must be a boolean')
     config = config_for(session, thread)
-    if not graph.get_state(config).next:
+    state=graph.get_state(config)
+    if not state.next:
         raise ValueError('אין בקשה ממתינה לאישור')
-    return graph.invoke(Command(resume={'approved': approved}), config)
+    if state.values.get('review_token') and review_token!=state.values['review_token']:
+        raise ValueError('האישור אינו מתאים להצעה המוצגת; יש לרענן את הפרטים')
+    return graph.invoke(Command(resume={'approved': approved,'review_token':review_token}), config)
+
+
+def turn_actions(result):
+    """Structured tool outcomes for the current turn, separate from model wording."""
+    messages=result.get('messages',[])
+    start=max((i for i,m in enumerate(messages) if m.type=='human'),default=-1)
+    actions=[]
+    for message in messages[start+1:]:
+        if message.type!='tool': continue
+        try: value=json.loads(message.content)
+        except (ValueError,TypeError): continue
+        if isinstance(value,dict) and value.get('status') in ('blocked','rejected','scheduled','requires_reapproval'):
+            actions.append(value)
+    return actions

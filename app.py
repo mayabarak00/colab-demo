@@ -23,13 +23,24 @@ def init():
 
 def records(kind):
     with connect() as c:
-        return [json.loads(r['data']) for r in c.execute('SELECT data FROM records WHERE kind=? ORDER BY rowid DESC',(kind,))]
+        return db_records(c,kind)
+
+def db_records(c,kind):
+    return [json.loads(r['data']) for r in c.execute('SELECT data FROM records WHERE kind=? ORDER BY rowid DESC',(kind,))]
+
+def db_get(c,kind,id):
+    row=c.execute('SELECT data FROM records WHERE kind=? AND id=?',(kind,id)).fetchone()
+    if not row: raise ValueError('הרשומה לא נמצאה')
+    return json.loads(row['data'])
+
+def db_save(c,kind,data,action):
+    c.execute('INSERT OR REPLACE INTO records VALUES(?,?,?)',(data['id'],kind,json.dumps(data,ensure_ascii=False)))
+    c.execute('INSERT INTO audit(at,action,record_id) VALUES(?,?,?)',(datetime.now().isoformat(timespec='seconds'),action,data['id']))
+    return data
 
 def save(kind, data, action):
     with connect() as c:
-        c.execute('INSERT OR REPLACE INTO records VALUES(?,?,?)',(data['id'],kind,json.dumps(data,ensure_ascii=False)))
-        c.execute('INSERT INTO audit(at,action,record_id) VALUES(?,?,?)',(datetime.now().isoformat(timespec='seconds'),action,data['id']))
-    return data
+        return db_save(c,kind,data,action)
 
 def get(kind, id):
     row=next((r for r in records(kind) if r['id']==id),None)
@@ -66,19 +77,23 @@ def operation(action,d):
             e.update(training_approved=True,shift_approved=True,status='אושר לשיבוץ',approved_by=d['chef'],approved_version=e['version'])
             return save('employee',e,'השף אישר הדרכה ושיבוץ')
         if action=='shift':
-            required(d,'employee_id','date','start','end','department'); e=get('employee',d['employee_id'])
-            try:
-                datetime.strptime(d['date'],'%Y-%m-%d'); start=datetime.strptime(d['start'],'%H:%M'); end=datetime.strptime(d['end'],'%H:%M')
-            except ValueError: raise ValueError('תאריך או שעות אינם תקינים')
-            if end<=start: raise ValueError('שעת הסיום צריכה להיות אחרי ההתחלה באותו יום')
-            for s in records('shift'):
-                if s['employee_id']==e['id'] and s['date']==d['date'] and d['start']<s['end'] and d['end']>s['start']: raise ValueError('לעובד כבר יש משמרת חופפת')
-            return save('shift',dict(id=uuid.uuid4().hex[:10],employee_id=e['id'],employee_name=e['name'],date=d['date'],start=d['start'],end=d['end'],department=d['department'],status='ממתין לאישור'),'נוצרה טיוטת משמרת')
+            from scheduling import normalize_shift,validate_shift
+            payload=normalize_shift(d)
+            with connect() as c:
+                c.execute('BEGIN IMMEDIATE')
+                e=db_get(c,'employee',payload['employee_id'])
+                validate_shift(e,payload,db_records(c,'shift'),qualified=False)
+                return db_save(c,'shift',dict(id=uuid.uuid4().hex[:10],**payload,employee_name=e['name'],status='ממתין לאישור'),'נוצרה טיוטת משמרת')
         if action=='approve_shift':
-            required(d,'chef'); s=get('shift',d['id']); e=get('employee',s['employee_id'])
-            if not e['shift_approved']: raise ValueError('העובד טרם אושר לשיבוץ על ידי השף')
-            s.update(status='מאושרת',approved_by=d['chef'],employee_version=e['version'])
-            return save('shift',s,'השף אישר משמרת')
+            from scheduling import normalize_shift,validate_shift
+            required(d,'chef')
+            with connect() as c:
+                c.execute('BEGIN IMMEDIATE')
+                s=db_get(c,'shift',d['id']); e=db_get(c,'employee',s['employee_id'])
+                payload=normalize_shift(s)
+                validate_shift(e,payload,db_records(c,'shift'),exclude=s['id'])
+                s.update(**payload,status='מאושרת',approved_by=d['chef'],employee_version=e['version'])
+                return db_save(c,'shift',s,'השף אישר משמרת')
         if action=='event':
             required(d,'name','date','guests','menu'); datetime.strptime(d['date'],'%Y-%m-%d')
             n=int(d['guests'])
@@ -118,6 +133,10 @@ class Handler(BaseHTTPRequestHandler):
     def output(self,data,status=200):
         body=json.dumps(data,ensure_ascii=False).encode(); self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8'); self.end_headers(); self.wfile.write(body)
     def do_GET(self):
+        if self.path=='/api/course/state':
+            from course_service import workspace_view
+            try: return self.output(workspace_view())
+            except Exception: return self.output({'error':'לא ניתן לטעון את סידור העבודה כרגע'},500)
         if self.path=='/api/state': return self.output(snapshot())
         if self.path=='/api/export': return self.output(snapshot())
         paths={'/':'index.html','/style.css':'style.css','/main.js':'main.js','/course':'course.html','/course.js':'course.js'}
@@ -134,6 +153,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.path in ('/api/course/chat','/api/course/review'):
                 from course_service import handle
                 result=handle(d,approval=self.path.endswith('/review'))
+            elif self.path in ('/api/course/schedule/preview','/api/course/schedule/confirm'):
+                from course_service import saved_shift_review
+                result=saved_shift_review(d,confirm=self.path.endswith('/confirm'))
             elif self.path=='/api/chat': result=chat(d)
             elif self.path=='/api/memory':
                 required(d,'key','value')
