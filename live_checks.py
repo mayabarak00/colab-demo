@@ -47,6 +47,7 @@ def run_live_checks(model, store, saver, index, output='evidence/live-results.js
         assert any(m.type == 'tool' and m.name == 'search_training' for m in result['messages']) or any(
             c['name'] == 'search_training' for m in result['messages'] if m.type == 'ai' for c in m.tool_calls)
         assert 'wellington.md' in text(result)
+        assert any(word in text(result) for word in ('לחות', 'נוזלים'))
         return {'answer': text(result)}
 
     def missing_check():
