@@ -1,0 +1,11 @@
+{
+  "actual_python_restart": true,
+  "store_preference_restored": true,
+  "checkpoint_messages_restored": 4,
+  "new_thread_answer": "העדפת אורך התשובה הקבועה שלך היא תשובות קצרות.",
+  "session": {
+    "workspace": "synthetic-kitchen",
+    "user": "trace-9d5ad56de7db",
+    "role": "chef"
+  }
+}

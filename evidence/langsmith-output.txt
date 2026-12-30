@@ -1,0 +1,10 @@
+/tmp/ipykernel_1433/1491947377.py:1: LangSmithDeprecationWarning: read_run() is deprecated and will be removed after Feb 15, 2027. Use client.runs.retrieve() instead. On Client it is async: await it. In sync code, keep the same Client and run the migrated calls once with asyncio.run(). It returns only the fields in selects=[...]: include "ID" and every field you read. See https://docs.langchain.com/langsmith/smithdb-sdk-migration-runs#runs-retrieve for the migration guide.
+  verified_trace = client.read_run(root_run.id)
+{
+  "run_id": "01a2c743-d524-71ae-9b06-797f515a4e47",
+  "url": "https://smith.langchain.com/o/df6ade61-3539-4e8f-9338-9de8245871a0/projects/p/0d6779cc-751d-4853-a69a-10250ee645c8/r/01a2c743-d524-71ae-9b06-797f515a4e47?poll=true",
+  "status": "success",
+  "end_time": "2026-12-30T14:04:09.423367+00:00",
+  "duration_seconds": 8.234864,
+  "child_runs": 8
+}

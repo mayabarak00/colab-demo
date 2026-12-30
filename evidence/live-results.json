@@ -1,0 +1,308 @@
+{
+  "session": {
+    "workspace": "synthetic-kitchen",
+    "user": "test-da3f48876a2e44f0",
+    "role": "chef"
+  },
+  "provider": "real",
+  "checks": [
+    {
+      "name": "RAG_SOURCE",
+      "passed": true,
+      "seconds": 8.11,
+      "details": {
+        "answer": "בדוקסל בתרגיל הוולינגטון יש לבדוק את שלושת הפרטים הבאים:\n1. לקצוץ פטריות ושאלוט.\n2. לעבד את הפטריות למרקם אחיד.\n3. לצמצם עודפי נוזלים.\nהאחראי על הבדיקה בודק את הלחות, המרקם והתיבול.\n\nמקור המידע: הקובץ \"wellington.md\", סעיף 7."
+      }
+    },
+    {
+      "name": "MISSING_PARAMETER",
+      "passed": true,
+      "seconds": 7.06,
+      "details": {
+        "answer": "לפי המקור שנמצא (wellington.md), לא מוגדרת טמפרטורת ליבה מספרית מאושרת לוולינגטון בתדריך. יש צורך לקבל את המתכון ונוהל הבטיחות המאושרים מהאחראי כדי לדעת את הטמפרטורה המדויקת. \n\nמקור: wellington.md, סעיף 18 (שאלות ללמידה)",
+        "manual_review_required": true
+      }
+    },
+    {
+      "name": "REVIEW_BEFORE_MEMORY",
+      "passed": true,
+      "seconds": 5.17,
+      "details": {
+        "paused_before_write": true,
+        "saved_after_review": true
+      }
+    },
+    {
+      "name": "CROSS_THREAD_RECALL",
+      "passed": true,
+      "seconds": 3.37,
+      "details": {
+        "answer": "העדפת אורך התשובה שלך ששמרנו היא תשובה קצרה.",
+        "new_thread": true
+      }
+    },
+    {
+      "name": "REJECT_DRAFT",
+      "passed": true,
+      "seconds": 5.76,
+      "details": {
+        "draft_count": 0
+      }
+    },
+    {
+      "name": "ACCEPT_DRAFT",
+      "passed": true,
+      "seconds": 6.12,
+      "details": {
+        "id": "43a166e06185ffbe3dce6ec4b2b0c225db70ace790ba3262d37647b0edeb7e2e",
+        "kind": "draft_shift",
+        "notice": "לא בוצע שיבוץ או אישור כשירות",
+        "status": "reviewed_draft",
+        "payload": {
+          "end": "16:00",
+          "date": "2027-01-05",
+          "start": "08:00",
+          "department": "מטבח חם",
+          "employee_id": "demo-1"
+        },
+        "reviewer": "test-da3f48876a2e44f0"
+      }
+    },
+    {
+      "name": "FORGET_PREFERENCE",
+      "passed": true,
+      "seconds": 4.62,
+      "details": {
+        "profile_deleted": true,
+        "checkpoint_history_not_deleted": true
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "seconds": 1.813,
+      "usage": {
+        "input_tokens": 532,
+        "output_tokens": 25,
+        "total_tokens": 557,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.751,
+      "usage": {
+        "input_tokens": 1073,
+        "output_tokens": 103,
+        "total_tokens": 1176,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.538,
+      "usage": {
+        "input_tokens": 534,
+        "output_tokens": 25,
+        "total_tokens": 559,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.978,
+      "usage": {
+        "input_tokens": 1076,
+        "output_tokens": 88,
+        "total_tokens": 1164,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.447,
+      "usage": {
+        "input_tokens": 531,
+        "output_tokens": 20,
+        "total_tokens": 551,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.223,
+      "usage": {
+        "input_tokens": 583,
+        "output_tokens": 25,
+        "total_tokens": 608,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.143,
+      "usage": {
+        "input_tokens": 528,
+        "output_tokens": 10,
+        "total_tokens": 538,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.133,
+      "usage": {
+        "input_tokens": 556,
+        "output_tokens": 19,
+        "total_tokens": 575,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.557,
+      "usage": {
+        "input_tokens": 569,
+        "output_tokens": 46,
+        "total_tokens": 615,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.02,
+      "usage": {
+        "input_tokens": 639,
+        "output_tokens": 84,
+        "total_tokens": 723,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.609,
+      "usage": {
+        "input_tokens": 569,
+        "output_tokens": 46,
+        "total_tokens": 615,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.169,
+      "usage": {
+        "input_tokens": 765,
+        "output_tokens": 71,
+        "total_tokens": 836,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 0.952,
+      "usage": {
+        "input_tokens": 538,
+        "output_tokens": 17,
+        "total_tokens": 555,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.332,
+      "usage": {
+        "input_tokens": 567,
+        "output_tokens": 29,
+        "total_tokens": 596,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ],
+  "total_tokens": 9668
+}
