@@ -23,8 +23,10 @@ def run_integration_checks(model,store,saver,retrieve,database_path,output='evid
     app.init()
     session=Session(user='schedule-'+uuid.uuid4().hex[:12])
     metered=MeteredModel(model)
+    from kitchen_mcp_client import KitchenMCPClient
+    kitchen=KitchenMCPClient(database_path)
     graph=build_agent(metered,store,saver,session,retrieve,
-                      lambda:{'employee':app.records('employee'),'shift':app.snapshot()['shifts']},ScheduleBridge(session))
+                      kitchen.read_workspace,ScheduleBridge(session))
     course_service.SESSION=session
     course_service.RUNTIME=(graph,store,'live integrated test: OpenAI + Supabase + operational SQLite')
 
@@ -117,6 +119,7 @@ def run_integration_checks(model,store,saver,retrieve,database_path,output='evid
                     ('CHANGED_EMPLOYEE_BLOCKED',stale_check),('OLD_DRAFT_TO_SCHEDULE',old_draft_check)]:
         record(name,fn)
     report['model_calls']=metered.measurements
+    report['mcp']=kitchen.last_call
     report['total_tokens']=sum(c['usage'].get('total_tokens',0) for c in metered.measurements)
     report['final_schedule']=app.snapshot()['shifts']
     path=Path(output);path.parent.mkdir(parents=True,exist_ok=True)

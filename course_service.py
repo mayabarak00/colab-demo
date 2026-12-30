@@ -34,10 +34,12 @@ def runtime():
                           OpenAIEmbeddings(model=EMBEDDING_MODEL, request_timeout=30))
     if not store.get(index.namespace, 'manifest'):
         index.index()
-    from app import records,init
+    from app import DB,init
     from scheduling import ScheduleBridge
+    from kitchen_mcp_client import KitchenMCPClient
     init()
-    summary = lambda: {k: records(k) for k in ('employee', 'shift', 'event')}
+    kitchen = KitchenMCPClient(DB)
+    summary = kitchen.read_workspace
     graph = build_agent(ChatOpenAI(model=MODEL_NAME, temperature=0, timeout=45, max_retries=1),
                         store, saver, SESSION, index.search, summary,ScheduleBridge(SESSION))
     RUNTIME = (graph, store, backend)
