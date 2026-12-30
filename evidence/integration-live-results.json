@@ -1,0 +1,266 @@
+{
+  "provider": "real",
+  "session": {
+    "workspace": "synthetic-kitchen",
+    "user": "schedule-956c32040347",
+    "role": "chef"
+  },
+  "synthetic_data": true,
+  "checks": [
+    {
+      "name": "APPROVE_TO_REAL_SCHEDULE",
+      "passed": true,
+      "seconds": 8.63,
+      "details": {
+        "shift": {
+          "id": "agent-2f6b811cfc47e4636a63a3857c04792e9185ab5275b8a57c715b88cc32c6a681",
+          "employee_id": "845d53e2f3",
+          "department": "מטבח חם",
+          "date": "2027-01-05",
+          "start": "08:00",
+          "end": "16:00",
+          "employee_name": "טבח הדגמת חיבור א׳",
+          "status": "מאושרת",
+          "approved_by": "schedule-956c32040347",
+          "employee_version": 9,
+          "source": "agent",
+          "workspace": "synthetic-kitchen",
+          "request_key": "2f6b811cfc47e4636a63a3857c04792e9185ab5275b8a57c715b88cc32c6a681",
+          "approval_fingerprint": "bd5b99b8a67f635238078774728d9f9499c4552d18fd4e00a2e9e496f1e51d19",
+          "approved_at": "2026-12-30T14:49:28"
+        },
+        "answer": "המשמרת עבור טבח הדגמת חיבור א׳ במחלקת מטבח חם בתאריך 2027-01-05 בשעות 08:00 עד 16:00 אושרה ומופיעה בסידור העבודה.\n\nאם תרצה, אוכל לסייע בהכנת טיוטת הדרכה או משמרת נוספת.",
+        "created_only_after_approval": true
+      }
+    },
+    {
+      "name": "RETRY_NO_DUPLICATE",
+      "passed": true,
+      "seconds": 0.0,
+      "details": {
+        "same_shift_id": "agent-2f6b811cfc47e4636a63a3857c04792e9185ab5275b8a57c715b88cc32c6a681",
+        "duplicate_count": 0
+      }
+    },
+    {
+      "name": "REJECT_NO_SHIFT",
+      "passed": true,
+      "seconds": 6.91,
+      "details": {
+        "created_shifts": 0
+      }
+    },
+    {
+      "name": "CONFLICT_BLOCKED",
+      "passed": true,
+      "seconds": 5.69,
+      "details": {
+        "answer": "המשמרת שהצעת לעובד 845d53e2f3 במחלקת מטבח חם בתאריך 2027-01-05 בשעות 09:00 עד 12:00 חסומה כי לעובד כבר יש משמרת חופפת באותו זמן. לא ניתן להציע משמרת חדשה בשעות אלו. האם תרצה שאעזור במשהו נוסף?",
+        "new_shifts": 0,
+        "manual_answer_review": true
+      }
+    },
+    {
+      "name": "CHANGED_EMPLOYEE_BLOCKED",
+      "passed": true,
+      "seconds": 7.26,
+      "details": {
+        "blocked_after_employee_change": true,
+        "answer": "השיבוץ עבור טבח הדגמת שינוי ב׳ במחלקת מטבח חם בתאריך 2027-01-07 בשעות 08:00 עד 16:00 חסום עקב שינוי בפרטי העובד או ההדרכה מאז ההצעה הקודמת. לא ניתן להציע משמרת חדשה ללא טיוטת הדרכה ואישור חדשים. האם תרצה שאכין טיוטת הדרכה לעובד זה?"
+      }
+    },
+    {
+      "name": "OLD_DRAFT_TO_SCHEDULE",
+      "passed": true,
+      "seconds": 1.66,
+      "details": {
+        "shift_id": "agent-8ee33ba8872f0e29a423a7e2a67d4bf1aa84d8585fb38bd440823136176822f8",
+        "copied_fields_manually": false
+      }
+    }
+  ],
+  "employee_id": "845d53e2f3",
+  "database": "/content/souschef-run-59190a1705/data/integrated-demo-6001863ac078.sqlite3",
+  "approved_plan": {
+    "payload": {
+      "employee_id": "845d53e2f3",
+      "department": "מטבח חם",
+      "date": "2027-01-05",
+      "start": "08:00",
+      "end": "16:00"
+    },
+    "request_key": "2f6b811cfc47e4636a63a3857c04792e9185ab5275b8a57c715b88cc32c6a681",
+    "workspace": "synthetic-kitchen",
+    "reviewer": "schedule-956c32040347",
+    "employee_version": 9,
+    "employee_name": "טבח הדגמת חיבור א׳",
+    "fingerprint": "bd5b99b8a67f635238078774728d9f9499c4552d18fd4e00a2e9e496f1e51d19"
+  },
+  "model_calls": [
+    {
+      "seconds": 1.84,
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 50,
+        "total_tokens": 750,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.935,
+      "usage": {
+        "input_tokens": 1208,
+        "output_tokens": 75,
+        "total_tokens": 1283,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.023,
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 50,
+        "total_tokens": 750,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.795,
+      "usage": {
+        "input_tokens": 774,
+        "output_tokens": 72,
+        "total_tokens": 846,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.38,
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 50,
+        "total_tokens": 750,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.452,
+      "usage": {
+        "input_tokens": 780,
+        "output_tokens": 87,
+        "total_tokens": 867,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 1.776,
+      "usage": {
+        "input_tokens": 699,
+        "output_tokens": 50,
+        "total_tokens": 749,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 2.391,
+      "usage": {
+        "input_tokens": 793,
+        "output_tokens": 97,
+        "total_tokens": 890,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ],
+  "total_tokens": 6885,
+  "final_schedule": [
+    {
+      "id": "agent-8ee33ba8872f0e29a423a7e2a67d4bf1aa84d8585fb38bd440823136176822f8",
+      "employee_id": "845d53e2f3",
+      "department": "מטבח חם",
+      "date": "2027-01-08",
+      "start": "08:00",
+      "end": "16:00",
+      "employee_name": "טבח הדגמת חיבור א׳",
+      "status": "מאושרת",
+      "approved_by": "schedule-956c32040347",
+      "employee_version": 9,
+      "source": "agent",
+      "workspace": "synthetic-kitchen",
+      "request_key": "8ee33ba8872f0e29a423a7e2a67d4bf1aa84d8585fb38bd440823136176822f8",
+      "approval_fingerprint": "7e842fd8e5b03510f10dc9a1d4e29cf995a5171ddf44167ba0bb29a6b41462d6",
+      "approved_at": "2026-12-30T14:49:52"
+    },
+    {
+      "id": "agent-2f6b811cfc47e4636a63a3857c04792e9185ab5275b8a57c715b88cc32c6a681",
+      "employee_id": "845d53e2f3",
+      "department": "מטבח חם",
+      "date": "2027-01-05",
+      "start": "08:00",
+      "end": "16:00",
+      "employee_name": "טבח הדגמת חיבור א׳",
+      "status": "מאושרת",
+      "approved_by": "schedule-956c32040347",
+      "employee_version": 9,
+      "source": "agent",
+      "workspace": "synthetic-kitchen",
+      "request_key": "2f6b811cfc47e4636a63a3857c04792e9185ab5275b8a57c715b88cc32c6a681",
+      "approval_fingerprint": "bd5b99b8a67f635238078774728d9f9499c4552d18fd4e00a2e9e496f1e51d19",
+      "approved_at": "2026-12-30T14:49:28"
+    }
+  ]
+}
