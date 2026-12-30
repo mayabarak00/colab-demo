@@ -129,3 +129,11 @@ def test_missing_training_source_cannot_be_accepted():
     ask(graph, session, 'one', 'הדרכה')
     review(graph, session, 'one', True)
     assert not store.search(('chef',session.workspace,session.user,'drafts'))
+
+
+def test_headings_do_not_crowd_out_actual_preparation_steps():
+    from retrieval import split_document
+    parts = split_document('# תרגיל וולינגטון\n\n## הכנה\n\n1. צריבת הבשר\n2. דוקסל: לצמצם עודפי נוזלים\n3. עטיפה בבצק')
+    assert len(parts) == 3
+    assert all(part.startswith('הכנה\n') for part in parts)
+    assert not any(part == 'תרגיל וולינגטון' for part in parts)
