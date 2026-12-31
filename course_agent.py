@@ -15,7 +15,7 @@ from langchain_core.tools import tool
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 from langgraph.types import interrupt, Command
-from session_memory import active_rules,recent_episodes,approve_rule,close_episode
+from session_memory import active_rules,recent_episodes,approve_rule,close_episode,format_answer
 
 MODEL_NAME = 'gpt-4.1-mini'
 SYSTEM = """אתה SousChef Ops, עוזר לשף איציק בתכנון קליטת טבחים והדרכה.
@@ -145,6 +145,8 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
             from langchain_core.messages import AIMessage
             return {'messages':[AIMessage(content='השיחה ארוכה מדי לשליחה נוספת. סיימו ופתחו שיחה חדשה כדי להמשיך בלי להעביר שוב את כל ההיסטוריה.') ]}
         response = bound.invoke(prompt)
+        if not response.tool_calls:
+            response=response.model_copy(update={'content':format_answer(response.content,active_rules(store,session))})
         used=(getattr(response,'usage_metadata',None) or {}).get('total_tokens',0)
         return {'messages':[response],'rounds':rounds+1,'total_tokens':state.get('total_tokens',0)+used}
 

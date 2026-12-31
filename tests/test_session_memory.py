@@ -56,3 +56,11 @@ def test_large_context_is_blocked_without_provider():
     model=Model();graph,store,s=setup(model)
     result=ask(graph,s,'large','א'*61000)
     assert not model.calls and 'ארוכה מדי' in result['messages'][-1].content
+
+def test_approved_checklist_format_is_enforced_without_inventing_facts():
+    from session_memory import format_answer
+    original='בדוק לחות. בדוק מרקם. מקור: wellington.md סעיף 7.'
+    assert format_answer(original,[])==original
+    formatted=format_answer(original,[{'rule_code':'checklist_first'}])
+    assert formatted.splitlines()==['- בדוק לחות.','- בדוק מרקם.','- מקור: wellington.md סעיף 7.']
+    assert format_answer(formatted,[{'rule_code':'checklist_first'}])==formatted

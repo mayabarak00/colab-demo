@@ -1,5 +1,5 @@
 """Selective episodic memory and chef-approved procedural guidance."""
-import hashlib,json
+import hashlib,json,re
 from datetime import datetime,timezone
 RULES={
  'summary_first':'התחל בסיכום קצר של הבקשה או התוצאה, ואז פרט צעדים רלוונטיים.',
@@ -11,6 +11,13 @@ def recent_episodes(store,s,limit=3):
     return sorted([x.value for x in items],key=lambda x:x.get('closed_at',''),reverse=True)[:limit]
 def active_rules(store,s):
     return [{**x.value,'instruction':RULES[x.key]} for x in store.search(namespace(s,'procedures'),limit=10) if x.key in RULES]
+
+def format_answer(content,rules):
+    """Apply the approved presentation rule without adding or changing facts."""
+    if not isinstance(content,str) or not any(x.get('rule_code')=='checklist_first' for x in rules):return content
+    if re.search(r'(?m)^\s*(?:[-*•]|\d+[.)])\s',content):return content
+    parts=re.split(r'(?<=[.!?])\s+(?=[א-ת])',content.strip())
+    return '\n'.join('- '+p for p in parts if p)
 def approve_rule(store,s,code,reason):
     if s.role!='chef' or code not in RULES or not isinstance(reason,str) or not 1<=len(reason.strip())<=400:
         raise ValueError('נדרש שף וכלל תצוגה מוכר עם נימוק קצר')
