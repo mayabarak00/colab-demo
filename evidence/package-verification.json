@@ -1,0 +1,11 @@
+{
+  "artifact": "SousChef-Ops.zip",
+  "source_commit": "5bd2be0",
+  "tracked_files": 61,
+  "zip_crc_check": "passed",
+  "test_location": "fresh extraction of the release ZIP",
+  "tests_passed": 41,
+  "test_seconds": 16.92,
+  "paid_provider_calls": false,
+  "note": "Uses installed requirements; real OpenAI/Supabase and LangSmith proofs are recorded separately."
+}
