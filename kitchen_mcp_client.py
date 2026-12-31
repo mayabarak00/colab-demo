@@ -3,6 +3,7 @@ import asyncio
 import json
 import os
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -20,8 +21,11 @@ class KitchenMCPClient:
         env['CHEF_DB']=str(self.database)
         params=StdioServerParameters(command=sys.executable,
             args=[str(Path(__file__).with_name('kitchen_mcp_server.py'))],env=env)
-        async with asyncio.timeout(25):
-            async with stdio_client(params) as (read,write):
+        # Jupyter's stderr is not an OS file (fileno raises UnsupportedOperation).
+        # Give the child a real private temporary stderr handle on both platforms.
+        with tempfile.TemporaryFile(mode='w+',encoding='utf-8') as errlog:
+          async with asyncio.timeout(25):
+            async with stdio_client(params,errlog=errlog) as (read,write):
                 async with ClientSession(read,write) as session:
                     initialized=await session.initialize()
                     tools=await session.list_tools()
