@@ -2,7 +2,7 @@ let state={},page='dashboard',selected=null,thread=crypto.randomUUID();const $=s
 async function api(path,data){let r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});let x=await r.json();if(!r.ok)throw Error(x.error);return x}
 function toast(t){$('#toast').textContent=t;setTimeout(()=>$('#toast').textContent='',7000)}
 async function refresh(){state=await api('state');render()}
-async function go(p){page=p;try{await refresh()}catch(e){toast(e.message)}}
+async function go(p){if(p==='assistant'){window.location.href='/course';return;}page=p;try{await refresh()}catch(e){toast(e.message)}}
 const field=(name,label,type='text',value='')=>`<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" required></label>`;
 const options=(items)=>items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
 const form=(id,body,label)=>`<form id="${id}">${body}<button>${label}</button></form>`;

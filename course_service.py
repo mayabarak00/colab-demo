@@ -43,7 +43,7 @@ def runtime():
     init()
     kitchen = KitchenMCPClient(DB)
     summary = kitchen.read_workspace
-    graph = build_agent(ChatOpenAI(model=MODEL_NAME, temperature=0, timeout=45, max_retries=1),
+    graph = build_agent(ChatOpenAI(model=MODEL_NAME, temperature=0, timeout=45, max_retries=1,max_tokens=900),
                         store, saver, SESSION, index.search, summary,ScheduleBridge(SESSION))
     RUNTIME = (graph, store, backend)
     return RUNTIME
