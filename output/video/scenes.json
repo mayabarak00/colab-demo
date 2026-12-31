@@ -1,0 +1,126 @@
+{
+  "format": "edited authentic interaction screenshots; silent Hebrew captions",
+  "seconds": 196,
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "העוזר של השף",
+      "caption": "סוכן קליטה, הדרכה ושיבוץ עם אישור אדם. הדגמה בנתונים מומצאים בלבד.",
+      "seconds": 8,
+      "capture": null,
+      "capture_sha256": null
+    },
+    {
+      "scene": 2,
+      "title": "מערכת אחת",
+      "caption": "ממשק שיחה המחובר לאותם עובדים ולאותו סידור עבודה. OpenAI, MCP ו-Supabase פעלו בזמן ההדגמה.",
+      "seconds": 12,
+      "capture": "00_title_overview",
+      "capture_sha256": "36ca420c52a11d86a47ecd376be1ac006aeeb6ea1762b1c880b98c4455a0e915"
+    },
+    {
+      "scene": 3,
+      "title": "בקשת שיבוץ",
+      "caption": "השף מבקש לשבץ את נועם. הסוכן קורא את רשומות המטבח דרך שרת MCP ומכין הצעה.",
+      "seconds": 12,
+      "capture": "02_shift_request",
+      "capture_sha256": "a6a5fc58c7904429d529cefb51356fb211c5c030e830dbf80b6edb172976f4fc"
+    },
+    {
+      "scene": 4,
+      "title": "עצירה לפני כתיבה",
+      "caption": "העובד, המחלקה והשעות מוצגים לבדיקה. עדיין לא נוצרה משמרת: נדרש אישור מפורש של השף.",
+      "seconds": 16,
+      "capture": "03_pending_chef_approval",
+      "capture_sha256": "7d76b88cf2ef9cf6777367c44761b65a8249f1550d96584ef96f717d27da7ea5"
+    },
+    {
+      "scene": 5,
+      "title": "אישור הופך לשיבוץ",
+      "caption": "לאחר האישור מופיעה המשמרת בסידור העבודה של אותה מערכת. אין העתקה ידנית מהצ׳אט.",
+      "seconds": 16,
+      "capture": "04_shift_committed",
+      "capture_sha256": "90b5214a6f222eafad0813757365c62ceda0630c2eca4822aca71eed6b228c2c"
+    },
+    {
+      "scene": 6,
+      "title": "חפיפה נחסמת",
+      "caption": "בקשת משמרת חופפת אינה יוצרת שיבוץ נוסף. הבדיקה מתבצעת בקוד גם בזמן האישור.",
+      "seconds": 14,
+      "capture": "05_overlap_no_duplicate",
+      "capture_sha256": "1944ac6c0b7f85d88ecc4b409603b2934a877bbf9f6a43c5253c0c0a447414fd"
+    },
+    {
+      "scene": 7,
+      "title": "זיכרון בין שיחות",
+      "caption": "סיום שיחה שומר תקציר מובנה. שיחה חדשה יכולה לשלוף אותו בלי לשלוח את כל היסטוריית ההודעות.",
+      "seconds": 14,
+      "capture": "06_cross_session_memory",
+      "capture_sha256": "a29dfdf32deafe5c6ef85e731aa481815ca76b65db04f42ab8a04bd866f37dcc"
+    },
+    {
+      "scene": 8,
+      "title": "שיפור בעקבות משוב",
+      "caption": "השף מבקש מענה כרשימת בדיקה. שינוי כלל המענה עוצר לאישור ואינו משנה כללי כשירות או הרשאות.",
+      "seconds": 14,
+      "capture": "07_learning_requires_approval",
+      "capture_sha256": "755c61a839aa0f9e01963fcba86e47023947bfdd7c4ec6e94135c9d197c10b1e"
+    },
+    {
+      "scene": 9,
+      "title": "כלל מענה מאושר",
+      "caption": "הכלל נשמר עם גרסה וביקורת במרחב המשתמש. זהו שיפור מבוקר של אופן המענה, ללא אימון המודל.",
+      "seconds": 12,
+      "capture": "08_rule_version_one",
+      "capture_sha256": "62a36399bd6587e8870ee99abf01415c2bcdd7dc6e2e6f93b1f4c4ed13000269"
+    },
+    {
+      "scene": 10,
+      "title": "הדרכה עם מקור",
+      "caption": "שאלה מקצועית על דוקסל בוולינגטון נענית מתוך חומר ההדרכה, עם שם הקובץ והסעיף.",
+      "seconds": 16,
+      "capture": "09_rag_with_source",
+      "capture_sha256": "db86a72dd1639c96e514544168bc671e52bc3efbbba7d3cef5df6c1485cee7c1"
+    },
+    {
+      "scene": 11,
+      "title": "כשהמידע חסר",
+      "caption": "הטמפרטורה המאושרת אינה קיימת בחומר הדמו. הסוכן מציין את החסר ומפנה למתכון ולנוהל שאישר השף.",
+      "seconds": 16,
+      "capture": "10_missing_parameter",
+      "capture_sha256": "5a39378e7dea1802de1767db27808f5f8ffe914ec9689b97b8dfc1e55dcbb7eb"
+    },
+    {
+      "scene": 12,
+      "title": "כשירות נשארת בידי אדם",
+      "caption": "דניאל עדיין בהדרכה. בקשת שיבוץ נחסמת; ניסוח בצ׳אט אינו מחליף תצפיות מעשיות ואישור שף.",
+      "seconds": 16,
+      "capture": "11_unqualified_blocked",
+      "capture_sha256": "72bdf45df3a51abf5598b003a21914b172a10811fa9c343fa28062caff533b3f"
+    },
+    {
+      "scene": 13,
+      "title": "מה עומד מאחורי ההדגמה",
+      "caption": "LangGraph וכלים, MCP אמיתי, RAG, זיכרון מתמשך, LangSmith ואישור השף לפני שיבוץ. 47 בדיקות קוד עברו מקומית.",
+      "seconds": 12,
+      "capture": null,
+      "capture_sha256": null
+    },
+    {
+      "scene": 14,
+      "title": "גבולות המערכת",
+      "caption": "זהו דמו לימודי ללא חיבור למערכות המלון וללא הזדהות משתמשים לייצור. מקורות ההדרכה והעובדים בהדגמה סינתטיים.",
+      "seconds": 10,
+      "capture": null,
+      "capture_sha256": null
+    },
+    {
+      "scene": 15,
+      "title": "SousChef Ops",
+      "caption": "סרטון ערוך מצילומי הפעלה אמיתית. קוצרו זמני המתנה; אין כאן צילום רציף או שחזור של תשובות. ללא קריינות.",
+      "seconds": 8,
+      "capture": null,
+      "capture_sha256": null
+    }
+  ]
+}

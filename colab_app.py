@@ -4,7 +4,7 @@ import os,threading,uuid
 from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse
 
-def start_demo(store,saver,index,model,database=None):
+def start_demo(store,saver,index,model,database=None,session=None):
     import app,course_service
     from course_agent import Session,build_agent
     from scheduling import ScheduleBridge
@@ -17,7 +17,9 @@ def start_demo(store,saver,index,model,database=None):
             if qualified:
                 for topic in app.TOPICS:app.operation('observe',dict(id=e['id'],topic=topic,result='הודגם בהצלחה',observer='מדריך דמו',notes='תצפית בדיקה מומצאת; אינה הסמכת אדם אמיתי'))
                 app.operation('approve_employee',dict(id=e['id'],chef='שף דמו — נתונים סינתטיים בלבד'))
-    session=Session(user='showcase-'+uuid.uuid4().hex[:10])
+    # The trusted caller may isolate a recording; ordinary reruns keep the same
+    # demo chef so Store memory remains reachable after a Python restart.
+    session=session or Session(user='colab-chef-demo')
     kitchen=KitchenMCPClient(app.DB)
     graph=build_agent(model,store,saver,session,index.search,kitchen.read_workspace,ScheduleBridge(session))
     course_service.SESSION=session;course_service.RUNTIME=(graph,store,'OpenAI · MCP · Supabase · LangSmith')
