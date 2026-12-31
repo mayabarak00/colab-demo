@@ -12,8 +12,8 @@ class MeteredModel:
         self.model = model
         self.measurements = measurements if measurements is not None else []
 
-    def bind_tools(self, tools):
-        return MeteredModel(self.model.bind_tools(tools), self.measurements)
+    def bind_tools(self, tools,**kwargs):
+        return MeteredModel(self.model.bind_tools(tools,**kwargs), self.measurements)
 
     def invoke(self, messages):
         started = time.monotonic()

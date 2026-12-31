@@ -27,7 +27,7 @@ def start_demo(store,saver,index,model,database=None):
     from google.colab import output
     proxy=output.eval_js('google.colab.kernel.proxyPort(8765)')
     parsed=urlparse(proxy)
-    if parsed.scheme!='https' or not parsed.hostname.endswith('.colab.googleusercontent.com'):
+    if parsed.scheme!='https' or not parsed.hostname or not parsed.hostname.endswith(('.colab.googleusercontent.com','.colab.dev')):
         raise RuntimeError('Unexpected Colab proxy origin')
     os.environ['CHEF_COLAB_ORIGIN']=f'{parsed.scheme}://{parsed.netloc}'
     url=proxy.rstrip('/')+'/course'

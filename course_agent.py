@@ -26,6 +26,9 @@ SYSTEM = """אתה SousChef Ops, עוזר לשף איציק בתכנון קלי�
 אל תמציא זמני בישול, טמפרטורות, מתכונים או נתוני עובדים שלא נמצאו.
 אין להסיק יכולת מעשית מתשובת עובד בצ'אט. תצפית ואישור שף נעשים בידי אדם.
 הכן טיוטת הדרכה או משמרת רק לפי פרטים מפורשים; שאל על חסרים.
+לעולם אל תפעיל read_workspace ו-draft_shift באותו סבב. קרא תחילה את תוצאת read_workspace,
+ורק בסבב הבא השתמש בערך id המדויק שהוחזר לעובד. שם עובד אינו employee_id.
+אם נתוני העובד זמינים בכלי, אל תבקש מהשף להעתיק מזהה ידנית; קרא שוב ותקן את ההצעה.
 טיוטה אינה שיבוץ. רק כאשר חיבור השיבוץ פעיל ואישור השף התקבל אפשר ליצור משמרת; אין אישור כשירות בצ׳אט.
 שמור רק העדפת ממשק מפורשת; אל תשמור אלרגיות, ציונים, סודות או השערות.
 העדפה חד-פעמית להיום אינה העדפה קבועה. לעולם אל תטען ששלחת הזמנה.
@@ -117,7 +120,8 @@ def build_agent(model, store, checkpointer, session, retrieve, workspace_summary
              forget_preference, draft_training, draft_shift,recall_recent_sessions,propose_response_rule]
     lookup = {t.name: t for t in tools}
     writes = {'save_preference', 'forget_preference', 'draft_training', 'draft_shift','propose_response_rule'}
-    bound = model.bind_tools(tools)
+    try:bound=model.bind_tools(tools,parallel_tool_calls=False)
+    except TypeError:bound=model.bind_tools(tools)  # Scripted/non-OpenAI providers.
 
     def assistant(state):
         rounds = state.get('rounds', 0)
