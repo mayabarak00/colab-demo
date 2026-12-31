@@ -7,7 +7,8 @@ root=Path(__file__).resolve().parent
 original=json.loads((root/'SousChef_Ops.ipynb').read_text(encoding='utf-8'))
 nb=copy.deepcopy(original)
 # The main integrated workflow ends before the historical evidence appendix.
-nb['cells']=nb['cells'][:10]
+boundary=next((i for i,c in enumerate(nb['cells']) if '## נספח ראיות קודמות' in ''.join(c['source'])),len(nb['cells']))
+nb['cells']=nb['cells'][:boundary]
 nb['cells'][0]['source']=["# SousChef Ops — clean integration template\n",
     "Unexecuted copy. Run setup, tests, secrets, connection, integration checks and UI in order.\n",
     "Synthetic fixtures only. Model calls are paid. Chef approval creates an operational demo shift.\n"]

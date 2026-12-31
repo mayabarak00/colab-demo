@@ -20,6 +20,9 @@ def runtime():
         return RUNTIME
     if not os.environ.get('OPENAI_API_KEY'):
         raise ValueError('להפעלת הסוכן יש להגדיר OPENAI_API_KEY בסביבה ולהפעיל מחדש. אין להדביק מפתח בצ׳אט.')
+    if os.environ.get('LANGSMITH_API_KEY'):
+        os.environ.setdefault('LANGSMITH_TRACING','true')
+        os.environ.setdefault('LANGSMITH_PROJECT','souschef-ops-demo')
     from langchain_openai import ChatOpenAI, OpenAIEmbeddings
     if os.environ.get('SUPABASE_DB_URI'):
         from postgres_backend import connect_backend

@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "provider": "real",
+  "mcp": {
+    "server": "SousChef kitchen records",
+    "tool": "read_kitchen_workspace",
+    "transport": "stdio",
+    "read_only": true,
+    "success": true
+  },
+  "answer": "בעקבות קריאת רשומות המטבח, במחלקת מטבח חם יש עובד אחד בשם \"טבח הדגמת MCP\". מצב ההדרכה שלו הוא \"בהדרכה\" והוא עדיין לא אושר כמיומן (training_approved: false). כמו כן, משמרותיו לא אושרו עדיין (shift_approved: false).",
+  "read_only": true,
+  "model_calls": [
+    {
+      "seconds": 2.258,
+      "usage": {
+        "input_tokens": 665,
+        "output_tokens": 10,
+        "total_tokens": 675,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 3.666,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 74,
+        "total_tokens": 874,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ],
+  "total_tokens": 1549
+}
+LangSmith MCP run: {"run_id": "01a2ccc6-34a2-7758-98be-793dbd49b199"}
+
+/tmp/ipykernel_963/879376141.py:3: LangSmithDeprecationWarning: read_run() is deprecated and will be removed after Feb 15, 2027. Use client.runs.retrieve() instead. On Client it is async: await it. In sync code, keep the same Client and run the migrated calls once with asyncio.run(). It returns only the fields in selects=[...]: include "ID" and every field you read. See https://docs.langchain.com/langsmith/smithdb-sdk-migration-runs#runs-retrieve for the migration guide.
+  mcp_remote = Client().read_run(mcp_trace['run_id'])
+MCP trace verified: {
+  "run_id": "01a2ccc6-34a2-7758-98be-793dbd49b199",
+  "status": "success",
+  "end_time": "2026-12-31T15:44:43.847834+00:00",
+  "duration_seconds": 12.453109,
+  "child_runs": 10
+}

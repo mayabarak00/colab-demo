@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "provider": "real",
+  "mcp": {
+    "server": "SousChef kitchen records",
+    "tool": "read_kitchen_workspace",
+    "transport": "stdio",
+    "read_only": true,
+    "success": true
+  },
+  "answer": "בעקבות קריאת רשומות המטבח, במחלקת מטבח חם יש עובד אחד בשם \"טבח הדגמת MCP\". מצב ההדרכה שלו הוא \"בהדרכה\" והוא עדיין לא אושר כמיומן (training_approved: false). כמו כן, משמרותיו לא אושרו עדיין (shift_approved: false).",
+  "read_only": true,
+  "model_calls": [
+    {
+      "seconds": 2.258,
+      "usage": {
+        "input_tokens": 665,
+        "output_tokens": 10,
+        "total_tokens": 675,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "seconds": 3.666,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 74,
+        "total_tokens": 874,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ],
+  "total_tokens": 1549
+}
