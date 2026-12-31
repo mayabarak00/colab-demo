@@ -139,18 +139,23 @@ class Handler(BaseHTTPRequestHandler):
             except Exception: return self.output({'error':'לא ניתן לטעון את סידור העבודה כרגע'},500)
         if self.path=='/api/state': return self.output(snapshot())
         if self.path=='/api/export': return self.output(snapshot())
-        paths={'/':'index.html','/style.css':'style.css','/main.js':'main.js','/course':'course.html','/course.js':'course.js'}
+        paths={'/':'index.html','/style.css':'style.css','/main.js':'main.js','/course':'course.html','/course.js':'course.js','/course.css':'course.css'}
         if self.path not in paths: return self.output({'error':'לא נמצא'},404)
         p=ROOT/'static'/paths[self.path]; self.send_response(200); self.send_header('Content-Type',{'html':'text/html; charset=utf-8','css':'text/css','js':'text/javascript'}[p.suffix[1:]]); self.end_headers(); self.wfile.write(p.read_bytes())
     def do_POST(self):
         try:
             # Loopback-only demo; reject browser requests from foreign origins.
             origin=self.headers.get('Origin','')
-            if origin and origin not in ['http://127.0.0.1:8765','http://localhost:8765']: return self.output({'error':'מקור בקשה לא מורשה'},403)
+            allowed=['http://127.0.0.1:8765','http://localhost:8765']
+            if os.environ.get('CHEF_COLAB_ORIGIN'):allowed.append(os.environ['CHEF_COLAB_ORIGIN'])
+            if origin and origin not in allowed: return self.output({'error':'מקור בקשה לא מורשה'},403)
             length=int(self.headers.get('Content-Length','0'))
             if length>50000: raise ValueError('הבקשה גדולה מדי')
             d=json.loads(self.rfile.read(length))
-            if self.path in ('/api/course/chat','/api/course/review'):
+            if self.path=='/api/course/finish':
+                from course_service import finish
+                result=finish(d)
+            elif self.path in ('/api/course/chat','/api/course/review'):
                 from course_service import handle
                 result=handle(d,approval=self.path.endswith('/review'))
             elif self.path in ('/api/course/schedule/preview','/api/course/schedule/confirm'):

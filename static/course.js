@@ -1,13 +1,15 @@
 let thread=crypto.randomUUID(), pending=false, busy=false, reviewToken=null, savedPlan=null;
 const el=id=>document.getElementById(id);
 const labels={employee_id:'עובד',department:'מחלקה',date:'תאריך',start:'התחלה',end:'סיום',goal:'מטרת ההדרכה',source:'מקור',key:'העדפה',value:'ערך'};
-const names={draft_training:'טיוטת הדרכה',draft_shift:'הצעת משמרת',save_preference:'שמירת העדפה',forget_preference:'מחיקת העדפה'};
+const names={draft_training:'טיוטת הדרכה',draft_shift:'הצעת משמרת',save_preference:'שמירת העדפה',forget_preference:'מחיקת העדפה',propose_response_rule:'שיפור אופן המענה בעקבות משוב'};
 const values={answer_style:'סגנון תשובה',language:'שפה',short:'קצר',detailed:'מפורט',he:'עברית',en:'אנגלית'};
 function describe(name,args){return (names[name]||name)+'\n'+Object.entries(args||{}).map(([k,v])=>(labels[k]||k)+': '+(values[v]||v)).join('\n');}
-function state(){el('thread').textContent=' · '+thread.slice(0,8);el('send').disabled=busy||pending;el('new').disabled=busy||pending;el('approve').disabled=busy;el('reject').disabled=busy;document.querySelectorAll('[data-review-draft]').forEach(b=>b.disabled=busy||pending);}
-function line(who,text){const p=document.createElement('p');p.textContent=who+': '+text;el('conversation').append(p);}
+function state(){el('thread').textContent='שיחה '+thread.slice(0,8);el('send').disabled=busy||pending;el('new').disabled=busy||pending;el('approve').disabled=busy;el('reject').disabled=busy;el('activity').textContent=busy?'הסוכן בודק ומכין תשובה…':pending?'ההצעה מוכנה. נדרשת החלטת השף לפני ביצוע.':'';document.querySelectorAll('[data-review-draft],[data-prompt]').forEach(b=>b.disabled=busy||pending);}
+function line(who,text){const p=document.createElement('p');p.className=who==='את'?'user-message':'';p.textContent=who+': '+text;el('conversation').append(p);p.scrollIntoView({block:'nearest',behavior:'smooth'});}
 function table(headers,rows){const t=document.createElement('table'),head=document.createElement('tr');headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;head.append(th)});t.append(head);rows.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=String(v??'');tr.append(td)});t.append(tr)});return t;}
 function workspace(d){
+  if(d.episodes&&el('memory'))el('memory').textContent=d.episodes.length?'נשמרו '+d.episodes.length+' סיכומי שיחות אחרונות. המערכת זוכרת תוצאות ומקורות בלי להעתיק את מלוא השיחה.':'סיום שיחה שומר סיכום קצר לשיחה הבאה.';
+  if(d.rules&&el('rules'))el('rules').textContent=d.rules.map(x=>x.instruction+' (גרסה '+x.version+')').join('\n')||'עדיין אין כללי מענה שנלמדו ממשוב ואושרו.';
   if(d.shifts){el('schedule').replaceChildren();if(d.shifts.length)el('schedule').append(table(['עובד','מחלקה','תאריך','שעות','מצב','אישור'],d.shifts.map(s=>[s.employee_name,s.department,s.date,s.start+'–'+s.end,s.status,s.approved_by||'טרם אושרה'])));else el('schedule').textContent='עדיין אין משמרות בסידור העבודה.';}
   if(d.drafts){el('drafts').replaceChildren();if(!d.drafts.length)el('drafts').textContent='עדיין אין הצעות שמורות.';d.drafts.forEach(draft=>{const card=document.createElement('article');card.className='card';const info=document.createElement('p');info.style.whiteSpace='pre-wrap';info.textContent=describe(draft.kind,draft.payload);card.append(info);const status=document.createElement('p');status.textContent=draft.status==='scheduled'?'נוצרה משמרת בסידור העבודה':draft.status==='requires_reapproval'?'נדרש אישור מחדש בעקבות שינוי': 'טיוטה שמורה';card.append(status);if(draft.kind==='draft_shift'&&draft.status==='reviewed_draft'){const b=document.createElement('button');b.textContent='בדיקה ואישור לשיבוץ';b.dataset.reviewDraft=draft.id;b.onclick=()=>request('/api/course/schedule/preview',{id:draft.id});card.append(b);}el('drafts').append(card);});}
   el('draft-error').textContent=d.draft_error||'';
@@ -23,6 +25,7 @@ el('form').addEventListener('submit',e=>{e.preventDefault();const message=el('me
 function decide(approved){if(savedPlan)return request('/api/course/schedule/confirm',{...savedPlan,approved});return request('/api/course/review',{approved,review_token:reviewToken});}
 el('approve').onclick=()=>decide(true);
 el('reject').onclick=()=>decide(false);
-el('new').onclick=()=>{if(pending||busy)return;thread=crypto.randomUUID();el('conversation').replaceChildren();state();};
+el('new').onclick=async()=>{if(pending||busy)return;busy=true;state();try{const r=await fetch('/api/course/finish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({thread})});const d=await r.json();if(!r.ok)throw Error(d.error);workspace(d);thread=crypto.randomUUID();el('conversation').replaceChildren();line('המערכת','השיחה הקודמת סוכמה. נפתחה שיחה חדשה עם הזיכרון והכללים שאושרו.');}catch(e){line('המערכת',e.message);}finally{busy=false;state();}};
 el('refresh-schedule').onclick=refreshWorkspace;
 state();refreshWorkspace();setInterval(()=>{if(!document.hidden&&!busy)refreshWorkspace();},7000);
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{if(!busy&&!pending){el('message').value=b.dataset.prompt;el('message').focus();}});

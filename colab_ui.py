@@ -3,7 +3,7 @@ import uuid
 from course_agent import ask, review,turn_actions
 
 
-def show_chat(graph, session, schedule_view=None):
+def show_chat(graph, session, schedule_view=None,store=None):
     import ipywidgets as w
     from IPython.display import display
     state = {'thread': uuid.uuid4().hex, 'pending': False, 'busy': False,'review_token':None}
@@ -85,6 +85,12 @@ def show_chat(graph, session, schedule_view=None):
     def on_new(_):
         if state['pending'] or state['busy']:
             return
+        if store:
+            from course_agent import finish_session
+            try:finish_session(graph,store,session,state['thread'])
+            except Exception:
+                with out:print('לא ניתן לשמור את סיכום השיחה כרגע; נסו שוב לפני פתיחת שיחה חדשה.')
+                return
         state['thread'] = uuid.uuid4().hex
         out.clear_output()
         with out:

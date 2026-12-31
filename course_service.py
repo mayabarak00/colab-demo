@@ -86,7 +86,19 @@ def workspace_view(store=None):
             draft['shift']=shifts[draft['shift_id']]
             if draft['shift']['status']!='מאושרת':
                 draft['status']='requires_reapproval'
-    return {'drafts':drafts,'draft_error':draft_error,'shifts':view['shifts'],'employees':view['employees']}
+    from session_memory import recent_episodes,active_rules
+    try: memory={'episodes':recent_episodes(store,SESSION),'rules':active_rules(store,SESSION)} if store else {'episodes':[],'rules':[]}
+    except Exception: memory={'episodes':[],'rules':[]}
+    return {'drafts':drafts,'draft_error':draft_error,'shifts':view['shifts'],'employees':view['employees'],**memory}
+
+
+def finish(data):
+    from course_agent import finish_session
+    with LOCK:
+        graph,store,backend=runtime()
+        thread=str(data.get('thread','')).strip()
+        if not thread or len(thread)>100:raise ValueError('נדרש מזהה שיחה תקין')
+        return {**finish_session(graph,store,SESSION,thread),'backend':backend,**workspace_view(store)}
 
 
 def saved_shift_review(data,confirm=False):
